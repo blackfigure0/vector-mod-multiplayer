@@ -88,7 +88,7 @@ bool SimulationContent::supports_route(Mode mode, Route route, std::size_t first
 
 bool SimulationContent::supports_series(Mode mode, std::size_t first) const {
     if (!supports_mode(mode) || first >= level_count) return false;
-    const auto playlist = mode == Mode::infection ? infection_playlist(first, true) : matchmaking_playlist(first);
+    const auto playlist = matchmaking_playlist(first);
     return !playlist.empty() && std::ranges::all_of(playlist, [&](const auto level) { return find(level_key(level)); });
 }
 

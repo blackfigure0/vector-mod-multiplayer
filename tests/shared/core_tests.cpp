@@ -574,15 +574,9 @@ void all_level_indices_preserve_keys_and_route_boundaries() {
         const auto playlist = matchmaking_playlist(index);
         if (chapter == 2) {
             CHECK(playlist.empty());
-            CHECK(infection_playlist(index, true).empty());
             const auto custom = infection_playlist(index);
             CHECK(!custom.empty() && custom.front() == index);
             continue;
-        }
-        const auto chase = infection_playlist(index, true);
-        CHECK(chase.size() == 40);
-        for (std::size_t step = 0; step < chase.size(); ++step) {
-            CHECK(chase[step] == (index + step) % 40);
         }
         CHECK(playlist.size() == 40 && playlist.front() == index);
         CHECK(std::set(playlist.begin(), playlist.end()).size() == 40);

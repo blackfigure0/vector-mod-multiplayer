@@ -374,6 +374,7 @@ reserved for control traffic.
 
 Public matchmaking draws the opening map and every subsequent map from the
 40 story and bonus tracks in Downtown and Construction, including Infection.
+The server shuffles the remaining tracks without repeats for each new match.
 Technology Park remains available in custom lobbies. The maps endpoint lists
 the full lobby catalog. A debug pool can narrow matchmaking further. If it
 contains only Technology Park maps, the master refuses new searches.

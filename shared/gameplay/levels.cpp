@@ -160,10 +160,9 @@ std::vector<std::size_t> matchmaking_playlist(std::size_t first) {
     return result;
 }
 
-std::vector<std::size_t> infection_playlist(std::size_t first, bool matchmaking) {
-    if (matchmaking ? !matchmaking_map(first) : !debug_map_allowed(first)) return {};
-    const auto chase_track = [matchmaking](const LevelDescriptor& level) {
-        if (matchmaking) return matchmaking_map(level.wire_index);
+std::vector<std::size_t> infection_playlist(std::size_t first) {
+    if (!debug_map_allowed(first)) return {};
+    const auto chase_track = [](const LevelDescriptor& level) {
         return debug_map_allowed(level.wire_index) && level.kind == TrackKind::story;
     };
     std::vector<std::size_t> result{first};

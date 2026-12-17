@@ -898,11 +898,13 @@ void infection_advances_after_survivors_finish_or_fall_while_infected_is_still_r
     }
     room.tick(7.8);
     CHECK(room.match_snapshot().at("phase") == "between");
+    CHECK(room.match_snapshot().at("total") == 40);
     CHECK(room.receive(3, control(infection_event(session, "presented")), 7.9));
     room.tick(7.9);
     CHECK(room.match_snapshot().at("phase") == "loading" && room.match_snapshot().at("index") == 1);
-    CHECK(room.match_snapshot().at("level") == levels()[1]);
-    auto next = *read_control(state_message(level_key(1), 2));
+    const auto next_level = level_index(room.match_snapshot().at("level").get<std::string>());
+    CHECK(next_level && *next_level != 0 && matchmaking_map(*next_level));
+    auto next = *read_control(state_message(level_key(*next_level), 2));
     next["state"]["infection_v2"] = true;
     for (const auto peer : {1u, 2u, 3u}) {
         CHECK(room.receive(peer, control(next), 9.));
