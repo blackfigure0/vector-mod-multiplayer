@@ -15,5 +15,7 @@ Requires the original Steam version of Vector.
 
 [Installer](https://github.com/blackfigure0/vector-mod-distribution) · [Discord](https://discord.gg/5YR2dDsfBg) · [Development](docs/development.md) · [Server setup](server/README.md)
 
+[Privacy Policy](PRIVACY.md) · [Terms of Service](TERMS.md)
+
 Client — [GPL-3.0-only](LICENSE)<br>
 Server — [AGPL-3.0-only](server/LICENSE)
