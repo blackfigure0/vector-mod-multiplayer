@@ -47,7 +47,7 @@ void restricted_pool_controls_admission_and_every_route() {
     try { default_lobby_level(); } catch (const std::runtime_error&) { rejected = true; }
     CHECK(rejected);
     set_pool(nullptr);
-    CHECK(matchmaking_playlist(1).size() == level_count);
+    CHECK(matchmaking_playlist(1).size() == 40);
 }
 
 void one_map_pool_loads_a_fresh_round_after_real_finish_reports() {

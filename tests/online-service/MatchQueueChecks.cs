@@ -25,7 +25,7 @@ internal static class MatchQueueChecks
         FullRosterReservesImmediately();
         UsesFreshAcceptingNodes(folder);
         PreservesSeatAndOfferLifecycle();
-        AllowsTechnologyParkReservations();
+        ReservationsUseOnlyMatchmakingMaps();
         ConfiguredMapPoolMatchesSelectionAndRejectsInvalidEntries();
     }
 
@@ -53,28 +53,33 @@ internal static class MatchQueueChecks
         finally { Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", previous); }
     }
 
-    private static void AllowsTechnologyParkReservations()
+    private static void ReservationsUseOnlyMatchmakingMaps()
     {
         var previous = Environment.GetEnvironmentVariable("VECTOR_DEBUG_LEVELS");
         try
         {
-            foreach (var level in new[] { "TECHPARK_STORY_11", "TECHPARK_BONUS_09" })
+            Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", null);
+            var expected = MatchQueue.AllowedMaps().Where(level => !level.StartsWith("TECHPARK_")).ToArray();
+            Expect(expected.Length == 40 && MatchQueue.MatchmakingMaps().SequenceEqual(expected),
+                "Matchmaking must include all story and bonus maps from the first two chapters.");
+            QueueNode[] nodes = [Node("local", A, B, C)];
+            const string excluded = "TECHPARK_STORY_11,TECHPARK_BONUS_09";
+            Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", excluded);
+            Expect(new MatchQueue(null).Operate(A.Player, Request("enqueue", "hunter"), nodes, 100).Error is not null,
+                "A custom-only map pool must not accept matchmaking searches.");
+            foreach (var level in expected)
             {
-                Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", level);
+                Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", excluded + "," + level);
                 var queue = new MatchQueue(null);
-                QueueNode[] nodes = [Node("local", A, B, C)];
                 Enqueue(queue, nodes, A, 100);
                 Enqueue(queue, nodes, B, 100);
                 Enqueue(queue, nodes, C, 100);
                 Expect(Claim(queue, nodes, 101, A, B, C).Level == level,
-                    "Technology Park was not selected for a real reservation");
+                    "Reservation selected a map outside the matchmaking pool");
             }
         }
-        finally
-        {
-            Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", previous);
-        }
-        Console.WriteLine("PASS Technology Park Story and Bonus reservations");
+        finally { Environment.SetEnvironmentVariable("VECTOR_DEBUG_LEVELS", previous); }
+        Console.WriteLine("PASS forty matchmaking maps and custom-only Technology Park");
     }
 
     private static void QuietStartsAtViability()

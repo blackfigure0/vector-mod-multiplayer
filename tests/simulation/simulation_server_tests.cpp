@@ -957,10 +957,14 @@ void authority_checks_every_route_and_series_map_before_admission() {
     auto removed = complete->levels.extract("TECHPARK_STORY_01");
     CHECK(!complete->supports_route(Mode::one_life, Route::game, 0));
     CHECK(complete->supports_route(Mode::team, Route::location, 0));
-    CHECK(!complete->supports_series(Mode::one_life, 0));
+    CHECK(complete->supports_series(Mode::one_life, 0));
+    CHECK(complete->supports_series(Mode::infection, 0));
     complete->levels.insert(std::move(removed));
     CHECK(complete->supports_series(Mode::one_life, 0));
+    CHECK(!complete->supports_series(Mode::infection, 40));
+    CHECK(complete->supports_route(Mode::infection, Route::single, 40));
     complete->levels.erase("DOWNTOWN_BONUS_06");
+    CHECK(!complete->supports_series(Mode::infection, 0));
     CHECK(!complete->supports_series(Mode::one_life, 0));
     CHECK(!complete->supports_route(Mode::team, Route::single, level_count));
 }

@@ -33,6 +33,7 @@ internal sealed class MatchQueue(AdmissionFile<FrozenDictionary<string, long?>>?
     private const int SingleCandidateWait = 3;
     private const int MaximumRosterWait = 5;
     private readonly object gate = new();
+    private readonly string[] maps = MatchmakingMaps();
     private readonly Dictionary<string, Search> searches = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Reservation> reservations = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (QueueOffer Offer, long Expires)> completed = new(StringComparer.Ordinal);
@@ -63,7 +64,7 @@ internal sealed class MatchQueue(AdmissionFile<FrozenDictionary<string, long?>>?
         public long Expires { get; set; } = expires;
         public Reservation? Reservation { get; set; }
     }
-    private sealed class Reservation(QueueNode node, string mode, Search[] roster, long expires)
+    private sealed class Reservation(QueueNode node, string mode, Search[] roster, long expires, string level)
     {
         public string Id { get; } = Guid.NewGuid().ToString("N");
         public string Node { get; } = node.Id;
@@ -76,8 +77,7 @@ internal sealed class MatchQueue(AdmissionFile<FrozenDictionary<string, long?>>?
         public Stage Stage { get; set; } = Stage.Reserving;
         public HashSet<string> Accepted { get; } = new(StringComparer.Ordinal);
         public QueueOffer Offer() => new(Id, Node, Server, Instance, Mode, Deadline, Expires, Roster.Length);
-        private string Level { get; } = RandomMap();
-        public SeatClaim Claim() => new(Id, Instance, Mode, Level,
+        public SeatClaim Claim() => new(Id, Instance, Mode, level,
             Roster.Select(entry => entry.Player).ToArray(), Expires, Stage == Stage.Joining);
     }
 
@@ -102,11 +102,10 @@ internal sealed class MatchQueue(AdmissionFile<FrozenDictionary<string, long?>>?
         }).ToArray();
     }
 
-    private static string RandomMap()
-    {
-        var pool = AllowedMaps();
-        return pool[Random.Shared.Next(pool.Length)];
-    }
+    internal static string[] MatchmakingMaps() => AllowedMaps()
+        .Where(level => level.StartsWith("DOWNTOWN_", StringComparison.Ordinal) ||
+                        level.StartsWith("CONSTRUCTION_", StringComparison.Ordinal))
+        .ToArray();
 
     public QueueReply Operate(string player, QueueRequest request, QueueNode[] nodes, long now,
         IReadOnlySet<string>? banned = null)
@@ -120,7 +119,7 @@ internal sealed class MatchQueue(AdmissionFile<FrozenDictionary<string, long?>>?
             if (search is not null) search.Expires = now + SearchLifetime;
             var joining = search?.Reservation?.Stage == Stage.Joining;
             var entering = request.Operation == "enqueue" || request.Operation == "accept" && !joining;
-            if (restrictions is null && entering)
+            if (entering && (restrictions is null || maps.Length == 0))
                 return View(player, "matchmaking_policy_unavailable", now);
             var checkingStatus = request.Operation == "status" && !joining && !completed.ContainsKey(player);
             if (restrictions is { } policy && (entering || checkingStatus) && policy.Active(player, now, out var until))
@@ -333,7 +332,8 @@ internal sealed class MatchQueue(AdmissionFile<FrozenDictionary<string, long?>>?
                     reason = ReservationReason.Fallback;
                 }
 
-                var reservation = new Reservation(choice.Node, mode.Key, choice.Roster, now + SeatLifetime);
+                var reservation = new Reservation(choice.Node, mode.Key, choice.Roster, now + SeatLifetime,
+                    maps[Random.Shared.Next(maps.Length)]);
                 reservations.Add(choice.Node.Id, reservation);
                 foreach (var search in choice.Roster) search.Reservation = reservation;
                 var lead = choice.Roster[0];

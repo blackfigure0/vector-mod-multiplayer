@@ -570,11 +570,23 @@ void all_level_indices_preserve_keys_and_route_boundaries() {
         }
         CHECK(ordered_route(index, Route::location) == location);
         CHECK(ordered_route(index, Route::game) == game);
-        CHECK(matchmaking_map(index));
+        CHECK(matchmaking_map(index) == (chapter < 2));
         const auto playlist = matchmaking_playlist(index);
-        CHECK(playlist.size() == level_count && playlist.front() == index);
-        CHECK(std::set(playlist.begin(), playlist.end()).size() == level_count);
-        CHECK(std::ranges::all_of(playlist, [](auto map) { return map < level_count; }));
+        if (chapter == 2) {
+            CHECK(playlist.empty());
+            CHECK(infection_playlist(index, true).empty());
+            const auto custom = infection_playlist(index);
+            CHECK(!custom.empty() && custom.front() == index);
+            continue;
+        }
+        const auto chase = infection_playlist(index, true);
+        CHECK(chase.size() == 40);
+        for (std::size_t step = 0; step < chase.size(); ++step) {
+            CHECK(chase[step] == (index + step) % 40);
+        }
+        CHECK(playlist.size() == 40 && playlist.front() == index);
+        CHECK(std::set(playlist.begin(), playlist.end()).size() == 40);
+        CHECK(std::ranges::all_of(playlist, [](auto map) { return map < 40; }));
     }
     CHECK(!level_descriptor(level_count) && !matchmaking_map(level_count));
     CHECK(ordered_route(level_count, Route::single).empty());

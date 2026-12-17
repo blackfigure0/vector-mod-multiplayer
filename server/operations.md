@@ -372,6 +372,12 @@ reserved for control traffic.
 
 ## Configured map catalog
 
+Public matchmaking draws the opening map and every subsequent map from the
+40 story and bonus tracks in Downtown and Construction, including Infection.
+Technology Park remains available in custom lobbies. The maps endpoint lists
+the full lobby catalog. A debug pool can narrow matchmaking further. If it
+contains only Technology Park maps, the master refuses new searches.
+
 `VECTOR_DEBUG_LEVELS` is a comma-separated list of canonical map names shared
 by game and master processes. It restricts custom lobbies, route stages and
 matchmaking selection. Unset or empty values retain the full catalog. Duplicate

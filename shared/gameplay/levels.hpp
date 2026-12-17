@@ -31,7 +31,7 @@ bool matchmaking_map(std::size_t level) noexcept;
 bool debug_map_allowed(std::size_t level) noexcept;
 std::size_t default_lobby_level();
 std::vector<std::size_t> matchmaking_playlist(std::size_t first);
-std::vector<std::size_t> infection_playlist(std::size_t first);
+std::vector<std::size_t> infection_playlist(std::size_t first, bool matchmaking = false);
 std::vector<std::size_t> ordered_route(std::size_t start, Route route);
 
 }

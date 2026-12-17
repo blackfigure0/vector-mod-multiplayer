@@ -669,7 +669,7 @@ bool Room::begin_match(MatchSelection selected, double now, bool replace) {
     const auto* rules = mode_descriptor(mode);
     if (mode == Mode::versus && (format != MatchFormat::series || peers_.size() != 2)) return false;
     if (!rules || (rules->single_map && route != Route::single)) return false;
-    auto playlist = mode == Mode::infection ? infection_playlist(start)
+    auto playlist = mode == Mode::infection ? infection_playlist(start, format == MatchFormat::series)
         : format == MatchFormat::series ? matchmaking_playlist(start) : ordered_route(start, route);
     const auto required = std::max(rules->minimum_players, minimum_players);
     if (playlist.empty() || peers_.size() < required || !std::isfinite(now) || now < 0
