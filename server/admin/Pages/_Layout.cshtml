@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · Vector Server</title>
+    <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-content"><a class="wordmark" href="/"><span>VECTOR</span> SERVER</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form method="post" asp-page="/Index" asp-page-handler="Lock"><button class="secondary">Lock panel</button></form>
+        }
+        </div>
+    </header>
+    @RenderBody()
+</body>
+</html>

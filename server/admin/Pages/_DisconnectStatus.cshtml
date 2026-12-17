@@ -1,0 +1,11 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+    var policy = node.Policy;
+}
+<div id="disconnect-status" data-live="@Model.LiveRevision("disconnect-status")">
+    @if (policy?.Disconnect is { } request)
+    {
+        <p class="muted">Last disconnect for <code>@request.Player</code> · @node.DisconnectState.Replace('_', ' ')</p>
+    }
+</div>

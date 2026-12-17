@@ -1,0 +1,16 @@
+{
+  "Multiplayer": "멀티플레이",
+  "Connect": "연결",
+  "Back": "뒤로",
+  "Players": "플레이어",
+  "Return to game": "게임으로 돌아가기",
+  "Cancel": "취소",
+  "Previous": "이전",
+  "Next": "다음",
+  "Connected": "연결됨",
+  "Main menu": "메인 메뉴",
+  "You": "나",
+  "menu.entry": "멀티플레이",
+  "menu.title": "멀티플레이",
+  "notice.connected": "연결됨"
+}

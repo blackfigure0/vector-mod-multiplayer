@@ -1,0 +1,10 @@
+<Root>
+  <Sets><Parts FileName="objects.xml"/></Sets>
+  <Objects>
+    <Object Name="TestCourse"><Content>
+      <Object Name="TestRamp" X="350" Y="10"/>
+      <Object Name="TestRamp" X="2570" Y="10"/>
+      <Platform X="-60" Y="83" Width="4700" Height="155"/>
+    </Content></Object>
+  </Objects>
+</Root>

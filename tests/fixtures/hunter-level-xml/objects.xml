@@ -1,0 +1,8 @@
+<Root>
+  <Objects>
+    <Object Name="TestRamp"><Content>
+      <Trapezoid Type="1" Width="900" Height="73" Height1="523"/>
+      <Trapezoid Type="2" X="900" Y="-450" Width="900" Height="523" Height1="73"/>
+    </Content></Object>
+  </Objects>
+</Root>

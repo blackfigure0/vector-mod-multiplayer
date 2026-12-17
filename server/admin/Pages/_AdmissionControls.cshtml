@@ -1,0 +1,26 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+    var status = node.Status;
+    var policy = node.Policy;
+    var online = node.Online;
+    var incident = node.PolicyError;
+}
+<div id="admission-controls" data-live="@Model.LiveRevision("admission-controls")">
+    @if (policy is not null)
+    {
+        <h3>New connections</h3>
+        <p>Saved setting: <strong>@(policy.Accepting ? "Open" : "Closed")</strong>.
+            @if (!online || incident) { <span class="badge caution">Unconfirmed</span> }
+            else if (status?.Accepting != policy.Accepting) { <span class="badge caution">Awaiting application</span> }
+            Existing sessions are kept when closing admission.
+        </p>
+        <form method="post" asp-page="/Index" asp-page-handler="Action" class="action-row">
+            <input type="hidden" name="node" value="@node.Id"><input type="hidden" name="selected" value="@node.Id">
+            <label>Reason <input name="reason" required maxlength="160"></label>
+            <button name="operation" value="@(policy.Accepting ? "close" : "open")" class="secondary">
+                @(policy.Accepting ? "Close admission" : "Open admission")
+            </button>
+        </form>
+    }
+</div>

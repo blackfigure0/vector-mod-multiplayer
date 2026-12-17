@@ -1,0 +1,7 @@
+@model IndexModel
+<div id="dashboard-update">
+    @foreach (var update in Model.ChangedSections)
+    {
+        <partial name="@update.Partial" model="Model" />
+    }
+</div>

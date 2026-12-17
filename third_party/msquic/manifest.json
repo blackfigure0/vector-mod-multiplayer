@@ -1,0 +1,18 @@
+{
+  "version": "2.6.5",
+  "upstream": "https://github.com/microsoft/msquic/tree/v2.6.5",
+  "files": {
+    "msquic.h": "aada6b15c1c29f579f01814307df27fc88aa0adee4f012f4a73ceb52b19a3650",
+    "msquic_posix.h": "22a13e79df529081442d4f490de9add40d6622a8ba9295e01153505392d6eaf6",
+    "quic_sal_stub.h": "0a92eecca9abd6ed5cb8b50cbb282d8b14b13c098bc50f2dcfa55ab18fccb806",
+    "LICENSE": "903df5512f7d02609fed0c780a9b704f5a3eeb6e4d84ebe42a29845c81899a3c",
+    "THIRD-PARTY-NOTICES": "2c2dbe2ca9496ad8e62623a4168849ab456bd4646a4e9ceac8e9ec37549c2d2e"
+  },
+  "upstream_files": {
+    "msquic.h": "3ebde22085df627140fd6208c638a9a3cd7dd3da9bd270f64f022b1c46b1bc4f",
+    "msquic_posix.h": "a0e11c5eb1a4bbd5e18e4f7a381dd024064df2ee76ed555b49c0b8a66c15f526",
+    "quic_sal_stub.h": "8849135a95fee2a49373e168c12a89380de46e23c2136e6b0597394d09a9614c",
+    "LICENSE": "903df5512f7d02609fed0c780a9b704f5a3eeb6e4d84ebe42a29845c81899a3c",
+    "THIRD-PARTY-NOTICES": "c823706397513b6eab16af7bd5ca30f8e98272712c71688ac246d7aec00fa5bb"
+  }
+}

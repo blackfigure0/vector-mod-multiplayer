@@ -1,0 +1,20 @@
+@model IndexModel
+<section class="surface" id="action-history" data-live="@Model.LiveRevision("action-history")">
+    <h2>Action history</h2>
+    <p class="muted">Saved means the configuration was written. The node report shows what the server applied.</p>
+    @if (Model.Data.Audit.Length == 0) { <p class="muted">No recorded actions.</p> }
+    else
+    {
+        <div class="table-wrap">
+            <table><thead><tr><th>UTC</th><th>Action</th><th>Target</th><th>Reason</th><th>State</th></tr></thead>
+            <tbody>
+            @foreach (var entry in Model.Data.Audit)
+            {
+                <tr data-operation="@entry.Id"><td>@entry.Time.ToString("MMM dd HH:mm:ss")</td><td>@entry.Action</td>
+                    <td><code>@entry.Target</code></td><td>@entry.Reason</td>
+                    <td>@Model.ActionState(entry)</td></tr>
+            }
+            </tbody></table>
+        </div>
+    }
+</section>

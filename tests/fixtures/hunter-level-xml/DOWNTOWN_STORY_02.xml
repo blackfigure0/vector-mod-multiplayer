@@ -1,0 +1,8 @@
+<Root>
+  <Sets><Layout FileName="layout.xml"/></Sets>
+  <Track>
+    <Object X="43" Y="-27"><Content>
+      <Object Name="TestCourse" X="-13" Y="-18"/>
+    </Content></Object>
+  </Track>
+</Root>

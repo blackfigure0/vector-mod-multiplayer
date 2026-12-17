@@ -1,0 +1,20 @@
+{
+  "Multiplayer": "Mehrspieler",
+  "Connect": "Verbinden",
+  "Back": "Zurück",
+  "Players": "Spieler",
+  "Return to game": "Zurück zum Spiel",
+  "Cancel": "Abbrechen",
+  "Previous": "Zurück",
+  "Next": "Weiter",
+  "Connected": "Verbunden",
+  "Main menu": "Hauptmenü",
+  "You": "Du",
+  "menu.entry": "Mehrspieler",
+  "menu.title": "Mehrspieler",
+  "notice.connected": "Verbunden",
+  "notice.update_failed": "Die Mehrspieleranfrage konnte nicht abgeschlossen werden.",
+  "notice.loading_player_failed": "Ein Teilnehmer konnte das Level nicht laden.",
+  "notice.match_cancelled": "Partie abgebrochen.",
+  "notice.online_room_full": "Der Onlineraum ist voll."
+}

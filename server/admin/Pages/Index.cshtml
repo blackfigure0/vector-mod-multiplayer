@@ -1,0 +1,46 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Administration";
+    var node = Model.SelectedNode;
+}
+<main class="wrap dashboard">
+    <div class="mast">
+        <div><p class="eyebrow">Online multiplayer</p><h1>Server administration</h1></div>
+        <div class="action-row">
+            <span class="muted" id="live-update-status" role="status"></span>
+            <a class="button secondary" id="refresh-status" asp-page="/Index" asp-route-node="@node.Id" asp-route-probe="true">Refresh status</a>
+        </div>
+    </div>
+    @if (Model.Error is not null)
+    {
+        <p class="notice error" role="alert">@Model.Error</p>
+    }
+    @if (Model.Saved)
+    {
+        <p class="notice" role="status">Change saved.</p>
+    }
+    @if (Model.IssuedSecret is not null)
+    {
+        <section class="surface secret">
+            <h2>Copy the player invitation</h2>
+            <p>The invitation is displayed only in this response.</p>
+            <input type="text" readonly value="@Model.IssuedSecret" aria-label="New player invitation" autocomplete="off" spellcheck="false">
+        </section>
+    }
+    <partial name="_StatusNotices" model="Model" />
+    <partial name="_ServerSummary" model="Model" />
+    <section class="surface" id="node">
+        <partial name="_NodeStatus" model="Model" />
+        <partial name="_AdmissionControls" model="Model" />
+        <partial name="_CurrentMatch" model="Model" />
+        <partial name="_ConnectedPlayers" model="Model" />
+        <partial name="_DisconnectStatus" model="Model" />
+    </section>
+    <div class="columns">
+        <partial name="_Bans" model="Model" />
+        <partial name="_Invites" model="Model" />
+    </div>
+    <partial name="_ActionHistory" model="Model" />
+</main>
+<script src="/admin-live.js" defer></script>

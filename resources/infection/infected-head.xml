@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='windows-1251'?>
+<Scene>
+  <Nodes>
+    <InfectedV4SkullLeft01 Type="MacroNode" X="-7.580946" Y="194.564436" Z="22.948972" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="-0.210553876" ChildNode2="NHeadF" LCC2="-0.743898525" ChildNode3="NHeadS_2" LCC3="0.608579556" ChildNode4="NHeadS_1" LCC4="1.345872845" />
+    <InfectedV4SkullLeft02 Type="MacroNode" X="-8.755251" Y="205.341925" Z="18.803784" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.375078000" ChildNode2="NHeadF" LCC2="-1.349734425" ChildNode3="NHeadS_2" LCC3="0.546752547" ChildNode4="NHeadS_1" LCC4="1.427903878" />
+    <InfectedV4SkullLeft03 Type="MacroNode" X="-9.034848" Y="216.119413" Z="22.948972" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.013351650" ChildNode2="NHeadF" LCC2="-1.015125268" ChildNode3="NHeadS_2" LCC3="0.044586584" ChildNode4="NHeadS_1" LCC4="0.957187034" />
+    <InfectedV4SkullLeft04 Type="MacroNode" X="-9.146686" Y="221.093639" Z="31.239347" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.348336865" ChildNode2="NHeadF" LCC2="-0.136421803" ChildNode3="NHeadS_2" LCC3="-0.564623235" ChildNode4="NHeadS_1" LCC4="0.352708172" />
+    <InfectedV4SkullLeft05 Type="MacroNode" X="-9.090767" Y="218.606526" Z="39.529723" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.259614327" ChildNode2="NHeadF" LCC2="0.836592440" ChildNode3="NHeadS_2" LCC3="-0.997964037" ChildNode4="NHeadS_1" LCC4="-0.098242731" />
+    <InfectedV4SkullLeft06 Type="MacroNode" X="-8.699332" Y="212.803263" Z="44.503949" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.961609329" ChildNode2="NHeadF" LCC2="1.474561415" ChildNode3="NHeadS_2" LCC3="-1.141298059" ChildNode4="NHeadS_1" LCC4="-0.294872685" />
+    <InfectedV4SkullLeft07 Type="MacroNode" X="-7.916462" Y="207.829038" Z="46.162024" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.689736465" ChildNode2="NHeadF" LCC2="1.724901536" ChildNode3="NHeadS_2" LCC3="-1.083726170" ChildNode4="NHeadS_1" LCC4="-0.330911830" />
+    <InfectedV4SkullLeft08 Type="MacroNode" X="-7.636865" Y="202.854812" Z="46.162024" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.407288704" ChildNode2="NHeadF" LCC2="1.787563089" ChildNode3="NHeadS_2" LCC3="-0.956800499" ChildNode4="NHeadS_1" LCC4="-0.238051293" />
+    <InfectedV4SkullLeft09 Type="MacroNode" X="-7.580946" Y="197.880587" Z="43.674911" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.109054830" ChildNode2="NHeadF" LCC2="1.568034512" ChildNode3="NHeadS_2" LCC3="-0.695191899" ChildNode4="NHeadS_1" LCC4="0.018102558" />
+    <InfectedV4SkullLeft10 Type="MacroNode" X="-7.580946" Y="197.051549" Z="32.068385" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="-0.011545216" ChildNode2="NHeadF" LCC2="0.260328832" ChildNode3="NHeadS_2" LCC3="0.012022915" ChildNode4="NHeadS_1" LCC4="0.739193469" />
+    <InfectedV4SkullCenter01 Type="MacroNode" X="-1.206147" Y="192.000000" Z="21.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="-0.367619540" ChildNode2="NHeadF" LCC2="-0.940832580" ChildNode3="NHeadS_2" LCC3="1.149180358" ChildNode4="NHeadS_1" LCC4="1.159271761" />
+    <InfectedV4SkullCenter02 Type="MacroNode" X="-1.206147" Y="205.000000" Z="16.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.338983409" ChildNode2="NHeadF" LCC2="-1.673395266" ChildNode3="NHeadS_2" LCC3="1.156333967" ChildNode4="NHeadS_1" LCC4="1.178077890" />
+    <InfectedV4SkullCenter03 Type="MacroNode" X="-1.206147" Y="218.000000" Z="21.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.108928938" ChildNode2="NHeadF" LCC2="-1.270210493" ChildNode3="NHeadS_2" LCC3="0.570072001" ChildNode4="NHeadS_1" LCC4="0.591209553" />
+    <InfectedV4SkullCenter04 Type="MacroNode" X="-1.206147" Y="224.000000" Z="31.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.513013476" ChildNode2="NHeadF" LCC2="-0.210473320" ChildNode3="NHeadS_2" LCC3="-0.156983963" ChildNode4="NHeadS_1" LCC4="-0.145556192" />
+    <InfectedV4SkullCenter05 Type="MacroNode" X="-1.206147" Y="221.000000" Z="41.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.405985079" ChildNode2="NHeadF" LCC2="0.963279283" ChildNode3="NHeadS_2" LCC3="-0.683579343" ChildNode4="NHeadS_1" LCC4="-0.685685019" />
+    <InfectedV4SkullCenter06 Type="MacroNode" X="-1.206147" Y="214.000000" Z="47.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.046458345" ChildNode2="NHeadF" LCC2="1.733406428" ChildNode3="NHeadS_2" LCC3="-0.883714899" ChildNode4="NHeadS_1" LCC4="-0.896149874" />
+    <InfectedV4SkullCenter07 Type="MacroNode" X="-1.206147" Y="208.000000" Z="49.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.718384905" ChildNode2="NHeadF" LCC2="2.036566207" ChildNode3="NHeadS_2" LCC3="-0.868757624" ChildNode4="NHeadS_1" LCC4="-0.886193489" />
+    <InfectedV4SkullCenter08 Type="MacroNode" X="-1.206147" Y="202.000000" Z="49.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.377642949" ChildNode2="NHeadF" LCC2="2.112576495" ChildNode3="NHeadS_2" LCC3="-0.735117234" ChildNode4="NHeadS_1" LCC4="-0.755102210" />
+    <InfectedV4SkullCenter09 Type="MacroNode" X="-1.206147" Y="196.000000" Z="46.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.017898218" ChildNode2="NHeadF" LCC2="1.847862545" ChildNode3="NHeadS_2" LCC3="-0.423452171" ChildNode4="NHeadS_1" LCC4="-0.442308591" />
+    <InfectedV4SkullCenter10 Type="MacroNode" X="-1.206147" Y="195.000000" Z="32.000000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="-0.127571722" ChildNode2="NHeadF" LCC2="0.270484482" ChildNode3="NHeadS_2" LCC3="0.429603031" ChildNode4="NHeadS_1" LCC4="0.427484209" />
+    <InfectedV4SkullRight01 Type="MacroNode" X="5.168652" Y="194.564436" Z="22.948972" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="-0.208724264" ChildNode2="NHeadF" LCC2="-0.760033226" ChildNode3="NHeadS_2" LCC3="1.344233705" ChildNode4="NHeadS_1" LCC4="0.624523785" />
+    <InfectedV4SkullRight02 Type="MacroNode" X="6.342957" Y="205.341925" Z="18.803784" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.377244646" ChildNode2="NHeadF" LCC2="-1.368841308" ChildNode3="NHeadS_2" LCC3="1.417921934" ChildNode4="NHeadS_1" LCC4="0.573674728" />
+    <InfectedV4SkullRight03 Type="MacroNode" X="6.622554" Y="216.119413" Z="22.948972" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.015598542" ChildNode2="NHeadF" LCC2="-1.034939813" ChildNode3="NHeadS_2" LCC3="0.948021504" ChildNode4="NHeadS_1" LCC4="0.071319768" />
+    <InfectedV4SkullRight04 Type="MacroNode" X="6.734392" Y="221.093639" Z="31.239347" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.350615855" ChildNode2="NHeadF" LCC2="-0.156519413" ChildNode3="NHeadS_2" LCC3="0.351717898" ChildNode4="NHeadS_1" LCC4="-0.545814341" />
+    <InfectedV4SkullRight05 Type="MacroNode" X="6.678473" Y="218.606526" Z="39.529723" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="1.261877268" ChildNode2="NHeadF" LCC2="0.816636363" ChildNode3="NHeadS_2" LCC3="-0.088076010" ChildNode4="NHeadS_1" LCC4="-0.990437620" />
+    <InfectedV4SkullRight06 Type="MacroNode" X="6.287038" Y="212.803263" Z="44.503949" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.963759925" ChildNode2="NHeadF" LCC2="1.455596065" ChildNode3="NHeadS_2" LCC3="-0.276581779" ChildNode4="NHeadS_1" LCC4="-1.142774211" />
+    <InfectedV4SkullRight07 Type="MacroNode" X="5.504168" Y="207.829038" Z="46.162024" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.691662372" ChildNode2="NHeadF" LCC2="1.707917640" ChildNode3="NHeadS_2" LCC3="-0.309353382" ChildNode4="NHeadS_1" LCC4="-1.090226630" />
+    <InfectedV4SkullRight08 Type="MacroNode" X="5.224571" Y="202.854812" Z="46.162024" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.409134365" ChildNode2="NHeadF" LCC2="1.771286855" ChildNode3="NHeadS_2" LCC3="-0.214693244" ChildNode4="NHeadS_1" LCC4="-0.965727976" />
+    <InfectedV4SkullRight09 Type="MacroNode" X="5.168652" Y="197.880587" Z="43.674911" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.110884442" ChildNode2="NHeadF" LCC2="1.551899811" ChildNode3="NHeadS_2" LCC3="0.040462250" ChildNode4="NHeadS_1" LCC4="-0.703246502" />
+    <InfectedV4SkullRight10 Type="MacroNode" X="5.168652" Y="197.051549" Z="32.068385" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="-0.009715604" ChildNode2="NHeadF" LCC2="0.244194131" ChildNode3="NHeadS_2" LCC3="0.747677064" ChildNode4="NHeadS_1" LCC4="0.017844409" />
+    <InfectedV4SkullLeftTemple1 Type="MacroNode" X="-16.006147" Y="205.500000" Z="28.500000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.444432947" ChildNode2="NHeadF" LCC2="-0.241315634" ChildNode3="NHeadS_2" LCC3="-0.450534908" ChildNode4="NHeadS_1" LCC4="1.247417595" />
+    <InfectedV4SkullLeftTemple2 Type="MacroNode" X="-15.406147" Y="209.000000" Z="38.500000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.706627771" ChildNode2="NHeadF" LCC2="0.849333187" ChildNode3="NHeadS_2" LCC3="-1.087287267" ChildNode4="NHeadS_1" LCC4="0.531326308" />
+    <InfectedV4SkullRightTemple1 Type="MacroNode" X="13.593853" Y="205.500000" Z="28.500000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.448680650" ChildNode2="NHeadF" LCC2="-0.278774630" ChildNode3="NHeadS_2" LCC3="1.257390508" ChildNode4="NHeadS_1" LCC4="-0.427296528" />
+    <InfectedV4SkullRightTemple2 Type="MacroNode" X="12.993853" Y="209.000000" Z="38.500000" Mass="0.001" Fixed="0" Visible="1" NodesCount="4" ChildNode1="NTop" LCC1="0.710703270" ChildNode2="NHeadF" LCC2="0.813392799" ChildNode3="NHeadS_2" LCC3="0.551397929" ChildNode4="NHeadS_1" LCC4="-1.075493999" />
+    <InfectedV4JawNear01 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="196.000000" Z="28.640000" ChildNode1="NTop" LCC1="-0.092680686" ChildNode2="NHeadF" LCC2="-0.118361146" ChildNode3="NHeadS_2" LCC3="0.358961162" ChildNode4="NHeadS_1" LCC4="0.852080670" />
+    <InfectedV4JawNear02 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="195.240000" Z="32.840000" ChildNode1="NTop" LCC1="-0.109237450" ChildNode2="NHeadF" LCC2="0.368280757" ChildNode3="NHeadS_2" LCC3="0.126654404" ChildNode4="NHeadS_1" LCC4="0.614302289" />
+    <InfectedV4JawNear03 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="183.080000" Z="37.880000" ChildNode1="NTop" LCC1="-0.767883154" ChildNode2="NHeadF" LCC2="1.094744993" ChildNode3="NHeadS_2" LCC3="0.098417478" ChildNode4="NHeadS_1" LCC4="0.574720683" />
+    <InfectedV4JawNear04 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="176.240000" Z="45.440000" ChildNode1="NTop" LCC1="-1.108441993" ChildNode2="NHeadF" LCC2="2.040021800" ChildNode3="NHeadS_2" LCC3="-0.197854652" ChildNode4="NHeadS_1" LCC4="0.266274845" />
+    <InfectedV4JawNear05 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="178.520000" Z="51.320000" ChildNode1="NTop" LCC1="-0.941714612" ChildNode2="NHeadF" LCC2="2.678957397" ChildNode3="NHeadS_2" LCC3="-0.597566358" ChildNode4="NHeadS_1" LCC4="-0.139676428" />
+    <InfectedV4JawNear06 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="175.480000" Z="51.320000" ChildNode1="NTop" LCC1="-1.114357203" ChildNode2="NHeadF" LCC2="2.717469276" ChildNode3="NHeadS_2" LCC3="-0.529855227" ChildNode4="NHeadS_1" LCC4="-0.073256846" />
+    <InfectedV4JawNear07 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="173.200000" Z="45.440000" ChildNode1="NTop" LCC1="-1.281084584" ChildNode2="NHeadF" LCC2="2.078533679" ChildNode3="NHeadS_2" LCC3="-0.130143521" ChildNode4="NHeadS_1" LCC4="0.332694426" />
+    <InfectedV4JawNear08 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="180.040000" Z="34.520000" ChildNode1="NTop" LCC1="-0.961808853" ChildNode2="NHeadF" LCC2="0.751645725" ChildNode3="NHeadS_2" LCC3="0.365516242" ChildNode4="NHeadS_1" LCC4="0.844646885" />
+    <InfectedV4JawFar1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="194.480000" Z="31.160000" ChildNode1="NTop" LCC1="-0.161461113" ChildNode2="NHeadF" LCC2="0.173182580" ChildNode3="NHeadS_2" LCC3="0.877978016" ChildNode4="NHeadS_1" LCC4="0.110300517" />
+    <InfectedV4JawFar2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="177.000000" Z="49.640000" ChildNode1="NTop" LCC1="-1.037098923" ChildNode2="NHeadF" LCC2="2.493487191" ChildNode3="NHeadS_2" LCC3="0.170685037" ChildNode4="NHeadS_1" LCC4="-0.627073305" />
+    <InfectedV4JawFar3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="174.720000" Z="44.600000" ChildNode1="NTop" LCC1="-1.198505527" ChildNode2="NHeadF" LCC2="1.949954380" ChildNode3="NHeadS_2" LCC3="0.520549835" ChildNode4="NHeadS_1" LCC4="-0.271998688" />
+    <InfectedV4UpperFangGum1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="197.400000" Z="35.000000" ChildNode1="NTop" LCC1="0.026824645" ChildNode2="NHeadF" LCC2="0.588769518" ChildNode3="NHeadS_2" LCC3="-0.165034267" ChildNode4="NHeadS_1" LCC4="0.549440104" />
+    <InfectedV4UpperFangGum2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="197.900000" Z="38.000000" ChildNode1="NTop" LCC1="0.074222582" ChildNode2="NHeadF" LCC2="0.923159565" ChildNode3="NHeadS_2" LCC3="-0.354195638" ChildNode4="NHeadS_1" LCC4="0.356813491" />
+    <InfectedV4UpperFangGum3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="197.900000" Z="41.000000" ChildNode1="NTop" LCC1="0.093225357" ChildNode2="NHeadF" LCC2="1.263883803" ChildNode3="NHeadS_2" LCC3="-0.532220311" ChildNode4="NHeadS_1" LCC4="0.175111151" />
+    <InfectedV4UpperFangGum4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="198.400000" Z="44.000000" ChildNode1="NTop" LCC1="0.140623294" ChildNode2="NHeadF" LCC2="1.598273850" ChildNode3="NHeadS_2" LCC3="-0.721381682" ChildNode4="NHeadS_1" LCC4="-0.017515462" />
+    <InfectedV4UpperFangTip1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="187.000000" Z="34.500000" ChildNode1="NTop" LCC1="-0.566961875" ChildNode2="NHeadF" LCC2="0.663733310" ChildNode3="NHeadS_2" LCC3="0.096279855" ChildNode4="NHeadS_1" LCC4="0.806948711" />
+    <InfectedV4UpperFangTip2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="184.500000" Z="37.000000" ChildNode1="NTop" LCC1="-0.693102045" ChildNode2="NHeadF" LCC2="0.979341128" ChildNode3="NHeadS_2" LCC3="0.003609457" ChildNode4="NHeadS_1" LCC4="0.710151460" />
+    <InfectedV4UpperFangTip3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="185.000000" Z="40.400000" ChildNode1="NTop" LCC1="-0.643170404" ChildNode2="NHeadF" LCC2="1.359161074" ChildNode3="NHeadS_2" LCC3="-0.209288538" ChildNode4="NHeadS_1" LCC4="0.493297868" />
+    <InfectedV4UpperFangTip4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="184.000000" Z="43.100000" ChildNode1="NTop" LCC1="-0.682858234" ChildNode2="NHeadF" LCC2="1.678481269" ChildNode3="NHeadS_2" LCC3="-0.347237344" ChildNode4="NHeadS_1" LCC4="0.351614309" />
+    <InfectedV4UpperFangTip5 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-7.500000" Y="187.000000" Z="45.400000" ChildNode1="NTop" LCC1="-0.497918462" ChildNode2="NHeadF" LCC2="1.901698041" ChildNode3="NHeadS_2" LCC3="-0.550543122" ChildNode4="NHeadS_1" LCC4="0.146763542" />
+    <InfectedV4LowerFangGum1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="180.800000" Z="40.400000" ChildNode1="NTop" LCC1="-0.881402767" ChildNode2="NHeadF" LCC2="1.409837262" ChildNode3="NHeadS_2" LCC3="-0.000339899" ChildNode4="NHeadS_1" LCC4="0.471905404" />
+    <InfectedV4LowerFangGum2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="178.520000" Z="42.920000" ChildNode1="NTop" LCC1="-0.994922380" ChildNode2="NHeadF" LCC2="1.724929531" ChildNode3="NHeadS_2" LCC3="-0.099097275" ChildNode4="NHeadS_1" LCC4="0.369090124" />
+    <InfectedV4LowerFangGum3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="177.000000" Z="45.860000" ChildNode1="NTop" LCC1="-1.062620957" ChildNode2="NHeadF" LCC2="2.078095224" ChildNode3="NHeadS_2" LCC3="-0.239705889" ChildNode4="NHeadS_1" LCC4="0.224231622" />
+    <InfectedV4LowerFangGum4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="177.760000" Z="48.800000" ChildNode1="NTop" LCC1="-1.000837590" ChildNode2="NHeadF" LCC2="2.402377007" ChildNode3="NHeadS_2" LCC3="-0.431097850" ChildNode4="NHeadS_1" LCC4="0.029558433" />
+    <InfectedV4LowerFangTip1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="189.160000" Z="39.140000" ChildNode1="NTop" LCC1="-0.414616806" ChildNode2="NHeadF" LCC2="1.160825414" ChildNode3="NHeadS_2" LCC3="-0.111775146" ChildNode4="NHeadS_1" LCC4="0.365566538" />
+    <InfectedV4LowerFangTip2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="187.640000" Z="41.912000" ChildNode1="NTop" LCC1="-0.483379538" ChildNode2="NHeadF" LCC2="1.494910550" ChildNode3="NHeadS_2" LCC3="-0.242414378" ChildNode4="NHeadS_1" LCC4="0.230883367" />
+    <InfectedV4LowerFangTip3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="186.120000" Z="44.432000" ChildNode1="NTop" LCC1="-0.553738504" ChildNode2="NHeadF" LCC2="1.800374849" ChildNode3="NHeadS_2" LCC3="-0.358099537" ChildNode4="NHeadS_1" LCC4="0.111463192" />
+    <InfectedV4LowerFangTip4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="185.360000" Z="47.120000" ChildNode1="NTop" LCC1="-0.579872666" ChildNode2="NHeadF" LCC2="2.115291736" ChildNode3="NHeadS_2" LCC3="-0.500681861" ChildNode4="NHeadS_1" LCC4="-0.034737210" />
+    <InfectedV4LowerFangTip5 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="-5.500000" Y="186.880000" Z="49.640000" ChildNode1="NTop" LCC1="-0.477589039" ChildNode2="NHeadF" LCC2="2.382244157" ChildNode3="NHeadS_2" LCC3="-0.684078151" ChildNode4="NHeadS_1" LCC4="-0.220576966" />
+    <InfectedV4JawFarFangRoot Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="185.200000" Z="37.880000" ChildNode1="NTop" LCC1="-0.645909124" ChildNode2="NHeadF" LCC2="1.053967451" ChildNode3="NHeadS_2" LCC3="0.685899886" ChildNode4="NHeadS_1" LCC4="-0.093958213" />
+    <InfectedV4UpperFangFarGum1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="197.400000" Z="35.000000" ChildNode1="NTop" LCC1="0.028631025" ChildNode2="NHeadF" LCC2="0.572839692" ChildNode3="NHeadS_2" LCC3="0.561278673" ChildNode4="NHeadS_1" LCC4="-0.162749390" />
+    <InfectedV4UpperFangFarGum2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="197.900000" Z="38.000000" ChildNode1="NTop" LCC1="0.076028962" ChildNode2="NHeadF" LCC2="0.907229740" ChildNode3="NHeadS_2" LCC3="0.372117301" ChildNode4="NHeadS_1" LCC4="-0.355376003" />
+    <InfectedV4UpperFangFarGum3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="197.900000" Z="41.000000" ChildNode1="NTop" LCC1="0.095031736" ChildNode2="NHeadF" LCC2="1.247953978" ChildNode3="NHeadS_2" LCC3="0.194092629" ChildNode4="NHeadS_1" LCC4="-0.537078343" />
+    <InfectedV4UpperFangFarGum4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="198.400000" Z="44.000000" ChildNode1="NTop" LCC1="0.142429674" ChildNode2="NHeadF" LCC2="1.582344025" ChildNode3="NHeadS_2" LCC3="0.004931257" ChildNode4="NHeadS_1" LCC4="-0.729704956" />
+    <InfectedV4UpperFangFarTip1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="187.000000" Z="34.500000" ChildNode1="NTop" LCC1="-0.565155496" ChildNode2="NHeadF" LCC2="0.647803485" ChildNode3="NHeadS_2" LCC3="0.822592794" ChildNode4="NHeadS_1" LCC4="0.094759217" />
+    <InfectedV4UpperFangFarTip2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="184.500000" Z="37.000000" ChildNode1="NTop" LCC1="-0.691295665" ChildNode2="NHeadF" LCC2="0.963411303" ChildNode3="NHeadS_2" LCC3="0.729922396" ChildNode4="NHeadS_1" LCC4="-0.002038034" />
+    <InfectedV4UpperFangFarTip3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="185.000000" Z="40.400000" ChildNode1="NTop" LCC1="-0.641364025" ChildNode2="NHeadF" LCC2="1.343231248" ChildNode3="NHeadS_2" LCC3="0.517024402" ChildNode4="NHeadS_1" LCC4="-0.218891625" />
+    <InfectedV4UpperFangFarTip4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="184.000000" Z="43.100000" ChildNode1="NTop" LCC1="-0.681051854" ChildNode2="NHeadF" LCC2="1.662551444" ChildNode3="NHeadS_2" LCC3="0.379075595" ChildNode4="NHeadS_1" LCC4="-0.360575185" />
+    <InfectedV4UpperFangFarTip5 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.087706" Y="187.000000" Z="45.400000" ChildNode1="NTop" LCC1="-0.496112082" ChildNode2="NHeadF" LCC2="1.885768216" ChildNode3="NHeadS_2" LCC3="0.175769818" ChildNode4="NHeadS_1" LCC4="-0.565425952" />
+    <InfectedV4LowerFangFarGum1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="180.800000" Z="40.400000" ChildNode1="NTop" LCC1="-0.879824229" ChildNode2="NHeadF" LCC2="1.395916689" ChildNode3="NHeadS_2" LCC3="0.634362114" ChildNode4="NHeadS_1" LCC4="-0.150454574" />
+    <InfectedV4LowerFangFarGum2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="178.520000" Z="42.920000" ChildNode1="NTop" LCC1="-0.993343842" ChildNode2="NHeadF" LCC2="1.711008958" ChildNode3="NHeadS_2" LCC3="0.535604738" ChildNode4="NHeadS_1" LCC4="-0.253269854" />
+    <InfectedV4LowerFangFarGum3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="177.000000" Z="45.860000" ChildNode1="NTop" LCC1="-1.061042418" ChildNode2="NHeadF" LCC2="2.064174651" ChildNode3="NHeadS_2" LCC3="0.394996124" ChildNode4="NHeadS_1" LCC4="-0.398128356" />
+    <InfectedV4LowerFangFarGum4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="177.760000" Z="48.800000" ChildNode1="NTop" LCC1="-0.999259052" ChildNode2="NHeadF" LCC2="2.388456434" ChildNode3="NHeadS_2" LCC3="0.203604162" ChildNode4="NHeadS_1" LCC4="-0.592801545" />
+    <InfectedV4LowerFangFarTip1 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="189.160000" Z="39.140000" ChildNode1="NTop" LCC1="-0.413038268" ChildNode2="NHeadF" LCC2="1.146904842" ChildNode3="NHeadS_2" LCC3="0.522926866" ChildNode4="NHeadS_1" LCC4="-0.256793440" />
+    <InfectedV4LowerFangFarTip2 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="187.640000" Z="41.912000" ChildNode1="NTop" LCC1="-0.481801000" ChildNode2="NHeadF" LCC2="1.480989977" ChildNode3="NHeadS_2" LCC3="0.392287635" ChildNode4="NHeadS_1" LCC4="-0.391476612" />
+    <InfectedV4LowerFangFarTip3 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="186.120000" Z="44.432000" ChildNode1="NTop" LCC1="-0.552159965" ChildNode2="NHeadF" LCC2="1.786454276" ChildNode3="NHeadS_2" LCC3="0.276602475" ChildNode4="NHeadS_1" LCC4="-0.510896786" />
+    <InfectedV4LowerFangFarTip4 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="185.360000" Z="47.120000" ChildNode1="NTop" LCC1="-0.578294127" ChildNode2="NHeadF" LCC2="2.101371163" ChildNode3="NHeadS_2" LCC3="0.134020152" ChildNode4="NHeadS_1" LCC4="-0.657097188" />
+    <InfectedV4LowerFangFarTip5 Type="MacroNode" Mass=".001" Fixed="0" Visible="1" NodesCount="4" X="5.500000" Y="186.880000" Z="49.640000" ChildNode1="NTop" LCC1="-0.476010501" ChildNode2="NHeadF" LCC2="2.368323584" ChildNode3="NHeadS_2" LCC3="-0.049376139" ChildNode4="NHeadS_1" LCC4="-0.842936944" />
+  </Nodes>
+  <Edges>
+    </Edges>
+  <Figures>
+    <InfectedV4SkullFace001 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple1" Node2="InfectedV4SkullLeft02" Node3="InfectedV4SkullLeft01" />
+    <InfectedV4SkullFace002 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple1" Node2="InfectedV4SkullLeft03" Node3="InfectedV4SkullLeft02" />
+    <InfectedV4SkullFace003 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple1" Node2="InfectedV4SkullLeft04" Node3="InfectedV4SkullLeft03" />
+    <InfectedV4SkullFace004 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple1" Node2="InfectedV4SkullLeft05" Node3="InfectedV4SkullLeft04" />
+    <InfectedV4SkullFace005 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple2" Node2="InfectedV4SkullLeft06" Node3="InfectedV4SkullLeft05" />
+    <InfectedV4SkullFace006 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple1" Node2="InfectedV4SkullLeftTemple2" Node3="InfectedV4SkullLeft05" />
+    <InfectedV4SkullFace007 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple2" Node2="InfectedV4SkullLeft07" Node3="InfectedV4SkullLeft06" />
+    <InfectedV4SkullFace008 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple2" Node2="InfectedV4SkullLeft08" Node3="InfectedV4SkullLeft07" />
+    <InfectedV4SkullFace009 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple2" Node2="InfectedV4SkullLeft09" Node3="InfectedV4SkullLeft08" />
+    <InfectedV4SkullFace010 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple2" Node2="InfectedV4SkullLeft10" Node3="InfectedV4SkullLeft09" />
+    <InfectedV4SkullFace011 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple1" Node2="InfectedV4SkullLeft01" Node3="InfectedV4SkullLeft10" />
+    <InfectedV4SkullFace012 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeftTemple2" Node2="InfectedV4SkullLeftTemple1" Node3="InfectedV4SkullLeft10" />
+    <InfectedV4SkullFace013 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft01" Node2="InfectedV4SkullLeft02" Node3="InfectedV4SkullCenter02" />
+    <InfectedV4SkullFace014 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft01" Node2="InfectedV4SkullCenter02" Node3="InfectedV4SkullCenter01" />
+    <InfectedV4SkullFace015 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft02" Node2="InfectedV4SkullLeft03" Node3="InfectedV4SkullCenter03" />
+    <InfectedV4SkullFace016 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft02" Node2="InfectedV4SkullCenter03" Node3="InfectedV4SkullCenter02" />
+    <InfectedV4SkullFace017 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft03" Node2="InfectedV4SkullLeft04" Node3="InfectedV4SkullCenter04" />
+    <InfectedV4SkullFace018 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft03" Node2="InfectedV4SkullCenter04" Node3="InfectedV4SkullCenter03" />
+    <InfectedV4SkullFace019 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft04" Node2="InfectedV4SkullLeft05" Node3="InfectedV4SkullCenter05" />
+    <InfectedV4SkullFace020 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft04" Node2="InfectedV4SkullCenter05" Node3="InfectedV4SkullCenter04" />
+    <InfectedV4SkullFace021 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft05" Node2="InfectedV4SkullLeft06" Node3="InfectedV4SkullCenter06" />
+    <InfectedV4SkullFace022 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft05" Node2="InfectedV4SkullCenter06" Node3="InfectedV4SkullCenter05" />
+    <InfectedV4SkullFace023 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft06" Node2="InfectedV4SkullLeft07" Node3="InfectedV4SkullCenter07" />
+    <InfectedV4SkullFace024 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft06" Node2="InfectedV4SkullCenter07" Node3="InfectedV4SkullCenter06" />
+    <InfectedV4SkullFace025 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft07" Node2="InfectedV4SkullLeft08" Node3="InfectedV4SkullCenter08" />
+    <InfectedV4SkullFace026 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft07" Node2="InfectedV4SkullCenter08" Node3="InfectedV4SkullCenter07" />
+    <InfectedV4SkullFace027 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft08" Node2="InfectedV4SkullLeft09" Node3="InfectedV4SkullCenter09" />
+    <InfectedV4SkullFace028 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft08" Node2="InfectedV4SkullCenter09" Node3="InfectedV4SkullCenter08" />
+    <InfectedV4SkullFace029 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft09" Node2="InfectedV4SkullLeft10" Node3="InfectedV4SkullCenter10" />
+    <InfectedV4SkullFace030 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft09" Node2="InfectedV4SkullCenter10" Node3="InfectedV4SkullCenter09" />
+    <InfectedV4SkullFace031 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft10" Node2="InfectedV4SkullLeft01" Node3="InfectedV4SkullCenter01" />
+    <InfectedV4SkullFace032 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft10" Node2="InfectedV4SkullCenter01" Node3="InfectedV4SkullCenter10" />
+    <InfectedV4SkullFace033 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter01" Node2="InfectedV4SkullCenter02" Node3="InfectedV4SkullRight02" />
+    <InfectedV4SkullFace034 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter01" Node2="InfectedV4SkullRight02" Node3="InfectedV4SkullRight01" />
+    <InfectedV4SkullFace035 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter02" Node2="InfectedV4SkullCenter03" Node3="InfectedV4SkullRight03" />
+    <InfectedV4SkullFace036 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter02" Node2="InfectedV4SkullRight03" Node3="InfectedV4SkullRight02" />
+    <InfectedV4SkullFace037 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter03" Node2="InfectedV4SkullCenter04" Node3="InfectedV4SkullRight04" />
+    <InfectedV4SkullFace038 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter03" Node2="InfectedV4SkullRight04" Node3="InfectedV4SkullRight03" />
+    <InfectedV4SkullFace039 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter04" Node2="InfectedV4SkullCenter05" Node3="InfectedV4SkullRight05" />
+    <InfectedV4SkullFace040 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter04" Node2="InfectedV4SkullRight05" Node3="InfectedV4SkullRight04" />
+    <InfectedV4SkullFace041 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter05" Node2="InfectedV4SkullCenter06" Node3="InfectedV4SkullRight06" />
+    <InfectedV4SkullFace042 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter05" Node2="InfectedV4SkullRight06" Node3="InfectedV4SkullRight05" />
+    <InfectedV4SkullFace043 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter06" Node2="InfectedV4SkullCenter07" Node3="InfectedV4SkullRight07" />
+    <InfectedV4SkullFace044 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter06" Node2="InfectedV4SkullRight07" Node3="InfectedV4SkullRight06" />
+    <InfectedV4SkullFace045 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter07" Node2="InfectedV4SkullCenter08" Node3="InfectedV4SkullRight08" />
+    <InfectedV4SkullFace046 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter07" Node2="InfectedV4SkullRight08" Node3="InfectedV4SkullRight07" />
+    <InfectedV4SkullFace047 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter08" Node2="InfectedV4SkullCenter09" Node3="InfectedV4SkullRight09" />
+    <InfectedV4SkullFace048 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter08" Node2="InfectedV4SkullRight09" Node3="InfectedV4SkullRight08" />
+    <InfectedV4SkullFace049 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter09" Node2="InfectedV4SkullCenter10" Node3="InfectedV4SkullRight10" />
+    <InfectedV4SkullFace050 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter09" Node2="InfectedV4SkullRight10" Node3="InfectedV4SkullRight09" />
+    <InfectedV4SkullFace051 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter10" Node2="InfectedV4SkullCenter01" Node3="InfectedV4SkullRight01" />
+    <InfectedV4SkullFace052 Type="Triangle" Shading="0" Node1="InfectedV4SkullCenter10" Node2="InfectedV4SkullRight01" Node3="InfectedV4SkullRight10" />
+    <InfectedV4SkullFace053 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight01" Node2="InfectedV4SkullRight02" Node3="InfectedV4SkullRightTemple1" />
+    <InfectedV4SkullFace054 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight02" Node2="InfectedV4SkullRight03" Node3="InfectedV4SkullRightTemple1" />
+    <InfectedV4SkullFace055 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight03" Node2="InfectedV4SkullRight04" Node3="InfectedV4SkullRightTemple1" />
+    <InfectedV4SkullFace056 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight04" Node2="InfectedV4SkullRight05" Node3="InfectedV4SkullRightTemple1" />
+    <InfectedV4SkullFace057 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight05" Node2="InfectedV4SkullRight06" Node3="InfectedV4SkullRightTemple2" />
+    <InfectedV4SkullFace058 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight05" Node2="InfectedV4SkullRightTemple2" Node3="InfectedV4SkullRightTemple1" />
+    <InfectedV4SkullFace059 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight06" Node2="InfectedV4SkullRight07" Node3="InfectedV4SkullRightTemple2" />
+    <InfectedV4SkullFace060 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight07" Node2="InfectedV4SkullRight08" Node3="InfectedV4SkullRightTemple2" />
+    <InfectedV4SkullFace061 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight08" Node2="InfectedV4SkullRight09" Node3="InfectedV4SkullRightTemple2" />
+    <InfectedV4SkullFace062 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight09" Node2="InfectedV4SkullRight10" Node3="InfectedV4SkullRightTemple2" />
+    <InfectedV4SkullFace063 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight10" Node2="InfectedV4SkullRight01" Node3="InfectedV4SkullRightTemple1" />
+    <InfectedV4SkullFace064 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight10" Node2="InfectedV4SkullRightTemple1" Node3="InfectedV4SkullRightTemple2" />
+    <InfectedV4JawFace001 Type="Triangle" Shading="0" Node1="InfectedV4JawNear07" Node2="InfectedV4JawNear06" Node3="InfectedV4JawNear05" />
+    <InfectedV4JawFace002 Type="Triangle" Shading="0" Node1="InfectedV4JawNear07" Node2="InfectedV4JawNear05" Node3="InfectedV4JawNear04" />
+    <InfectedV4JawFace003 Type="Triangle" Shading="0" Node1="InfectedV4JawNear08" Node2="InfectedV4JawNear07" Node3="InfectedV4JawNear04" />
+    <InfectedV4JawFace004 Type="Triangle" Shading="0" Node1="InfectedV4JawNear08" Node2="InfectedV4JawNear04" Node3="InfectedV4JawNear03" />
+    <InfectedV4JawFace005 Type="Triangle" Shading="0" Node1="InfectedV4JawNear01" Node2="InfectedV4JawNear08" Node3="InfectedV4JawNear03" />
+    <InfectedV4JawFace006 Type="Triangle" Shading="0" Node1="InfectedV4JawNear03" Node2="InfectedV4JawNear02" Node3="InfectedV4JawNear01" />
+    <InfectedV4JawFace007 Type="Triangle" Shading="0" Node1="InfectedV4JawNear08" Node2="InfectedV4JawFar3" Node3="InfectedV4JawNear07" />
+    <InfectedV4JawFace008 Type="Triangle" Shading="0" Node1="InfectedV4JawNear08" Node2="InfectedV4JawFar1" Node3="InfectedV4JawFar3" />
+    <InfectedV4JawFace009 Type="Triangle" Shading="0" Node1="InfectedV4JawNear07" Node2="InfectedV4JawFar2" Node3="InfectedV4JawNear06" />
+    <InfectedV4JawFace010 Type="Triangle" Shading="0" Node1="InfectedV4JawNear07" Node2="InfectedV4JawFar3" Node3="InfectedV4JawFar2" />
+    <InfectedV4JawFace011 Type="Triangle" Shading="0" Node1="InfectedV4JawNear06" Node2="InfectedV4JawFar2" Node3="InfectedV4JawNear05" />
+    <InfectedV4JawFace012 Type="Triangle" Shading="0" Node1="InfectedV4JawNear05" Node2="InfectedV4JawFar3" Node3="InfectedV4JawNear04" />
+    <InfectedV4JawFace013 Type="Triangle" Shading="0" Node1="InfectedV4JawNear05" Node2="InfectedV4JawFar2" Node3="InfectedV4JawFar3" />
+    <InfectedV4JawFace014 Type="Triangle" Shading="0" Node1="InfectedV4JawNear04" Node2="InfectedV4JawFar3" Node3="InfectedV4JawNear03" />
+    <InfectedV4JawFace015 Type="Triangle" Shading="0" Node1="InfectedV4JawNear03" Node2="InfectedV4JawFar1" Node3="InfectedV4JawNear02" />
+    <InfectedV4JawFace016 Type="Triangle" Shading="0" Node1="InfectedV4JawNear03" Node2="InfectedV4JawFar3" Node3="InfectedV4JawFar1" />
+    <InfectedV4JawFace017 Type="Triangle" Shading="0" Node1="InfectedV4JawNear02" Node2="InfectedV4JawFar1" Node3="InfectedV4JawNear01" />
+    <InfectedV4JawFace018 Type="Triangle" Shading="0" Node1="InfectedV4JawNear01" Node2="InfectedV4JawFar1" Node3="InfectedV4JawNear08" />
+    <InfectedV4JawFace019 Type="Triangle" Shading="0" Node1="InfectedV4JawFar1" Node2="InfectedV4JawFarFangRoot" Node3="InfectedV4JawFar3" />
+    <InfectedV4UpperFangFace001 Type="Triangle" Shading="0" Node1="InfectedV4SkullLeft10" Node2="InfectedV4UpperFangGum1" Node3="InfectedV4UpperFangTip1" />
+    <InfectedV4UpperFangFace002 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangGum1" Node2="InfectedV4UpperFangGum2" Node3="InfectedV4UpperFangTip2" />
+    <InfectedV4UpperFangFace003 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangGum2" Node2="InfectedV4UpperFangGum3" Node3="InfectedV4UpperFangTip3" />
+    <InfectedV4UpperFangFace004 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangGum3" Node2="InfectedV4UpperFangGum4" Node3="InfectedV4UpperFangTip4" />
+    <InfectedV4UpperFangFace005 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangGum4" Node2="InfectedV4SkullLeft09" Node3="InfectedV4UpperFangTip5" />
+    <InfectedV4LowerFangFace001 Type="Triangle" Shading="0" Node1="InfectedV4JawNear03" Node2="InfectedV4LowerFangGum1" Node3="InfectedV4LowerFangTip1" />
+    <InfectedV4LowerFangFace002 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangGum1" Node2="InfectedV4LowerFangGum2" Node3="InfectedV4LowerFangTip2" />
+    <InfectedV4LowerFangFace003 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangGum2" Node2="InfectedV4LowerFangGum3" Node3="InfectedV4LowerFangTip3" />
+    <InfectedV4LowerFangFace004 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangGum3" Node2="InfectedV4LowerFangGum4" Node3="InfectedV4LowerFangTip4" />
+    <InfectedV4LowerFangFace005 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangGum4" Node2="InfectedV4JawNear05" Node3="InfectedV4LowerFangTip5" />
+    <InfectedV4JawFace020 Type="Triangle" Shading="0" Node1="InfectedV4JawFarFangRoot" Node2="InfectedV4JawFar2" Node3="InfectedV4JawFar3" />
+    <InfectedV4JawFace021 Type="Triangle" Shading="0" Node1="InfectedV4JawFar1" Node2="InfectedV4JawFar2" Node3="InfectedV4JawFarFangRoot" />
+    <InfectedV4UpperFangFarFace001 Type="Triangle" Shading="0" Node1="InfectedV4SkullRight10" Node2="InfectedV4UpperFangFarTip1" Node3="InfectedV4UpperFangFarGum1" />
+    <InfectedV4UpperFangFarFace002 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangFarGum1" Node2="InfectedV4UpperFangFarTip2" Node3="InfectedV4UpperFangFarGum2" />
+    <InfectedV4UpperFangFarFace003 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangFarGum2" Node2="InfectedV4UpperFangFarTip3" Node3="InfectedV4UpperFangFarGum3" />
+    <InfectedV4UpperFangFarFace004 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangFarGum3" Node2="InfectedV4UpperFangFarTip4" Node3="InfectedV4UpperFangFarGum4" />
+    <InfectedV4UpperFangFarFace005 Type="Triangle" Shading="0" Node1="InfectedV4UpperFangFarGum4" Node2="InfectedV4UpperFangFarTip5" Node3="InfectedV4SkullRight09" />
+    <InfectedV4LowerFangFarFace001 Type="Triangle" Shading="0" Node1="InfectedV4JawFarFangRoot" Node2="InfectedV4LowerFangFarTip1" Node3="InfectedV4LowerFangFarGum1" />
+    <InfectedV4LowerFangFarFace002 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangFarGum1" Node2="InfectedV4LowerFangFarTip2" Node3="InfectedV4LowerFangFarGum2" />
+    <InfectedV4LowerFangFarFace003 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangFarGum2" Node2="InfectedV4LowerFangFarTip3" Node3="InfectedV4LowerFangFarGum3" />
+    <InfectedV4LowerFangFarFace004 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangFarGum3" Node2="InfectedV4LowerFangFarTip4" Node3="InfectedV4LowerFangFarGum4" />
+    <InfectedV4LowerFangFarFace005 Type="Triangle" Shading="0" Node1="InfectedV4LowerFangFarGum4" Node2="InfectedV4LowerFangFarTip5" Node3="InfectedV4JawFar2" />
+  </Figures>
+  <GroupsOfSelection>
+    <SG-1 />
+    <SG-2 />
+    <SG-3 />
+    <SG-4 />
+    <SG-5 />
+    <SG-6 />
+    <SG-7 />
+    <SG-8 />
+    <SG-9 />
+  </GroupsOfSelection>
+</Scene>

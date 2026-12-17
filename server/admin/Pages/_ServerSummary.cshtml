@@ -1,0 +1,22 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+}
+<div class="summary" id="server-summary" data-live="@Model.LiveRevision("server-summary")">
+    <div class="surface">
+        <p class="eyebrow">Master</p>
+        <strong>@(Model.MasterVersion is null ? "Unavailable" : "Reachable")</strong>
+        <p class="muted">@(Model.MasterVersion ?? "Health check could not confirm a compatible response.")</p>
+    </div>
+    <div class="surface">
+        <p class="eyebrow">Game nodes</p>
+        <strong>@Model.ReportingNodes / @Model.Data.Nodes.Length reporting</strong>
+        <div class="node-list">
+            @foreach (var item in Model.Data.Nodes)
+            {
+                <a asp-page="/Index" asp-route-node="@item.Id" aria-current="@(item.Id == node.Id ? "page" : null)"
+                    class="node-link">@item.Id</a>
+            }
+        </div>
+    </div>
+</div>

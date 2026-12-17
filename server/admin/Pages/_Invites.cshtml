@@ -1,0 +1,35 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+}
+<section class="surface" id="invites" data-live="@Model.LiveRevision("invites")">
+    <h2>Player invitations</h2>
+    @if (Model.Data.Invitations is { } invitations)
+    {
+        <p class="muted">Revoking or rotating an invitation stops new ticket requests with it. Existing connections remain active.</p>
+        <form method="post" asp-page="/Index" asp-page-handler="Action" class="stack">
+            <input type="hidden" name="selected" value="@node.Id"><input type="hidden" name="section" value="invites">
+            <label>Player ID <input name="player" required maxlength="64" pattern="[a-z0-9\-]+" placeholder="player-id"></label>
+            <label>Reason <input name="reason" required maxlength="160"></label>
+            <button name="operation" value="issue-invite">Create invitation</button>
+        </form>
+        <p class="muted">@invitations.Length player identities with invitations</p>
+        <div class="invite-list">
+        @foreach (var invite in invitations)
+        {
+            <details>
+                <summary><code>@invite.Player</code> <span class="muted">· @invite.Count active</span></summary>
+                <form method="post" asp-page="/Index" asp-page-handler="Action" class="stack">
+                    <input type="hidden" name="selected" value="@node.Id"><input type="hidden" name="section" value="invites">
+                    <input type="hidden" name="player" value="@invite.Player"><input type="hidden" name="revision" value="@invite.Revision">
+                    <label>Reason <input name="reason" required maxlength="160"></label>
+                    <div class="action-row">
+                        <button name="operation" value="rotate-invite" class="secondary">Rotate</button>
+                        <button name="operation" value="revoke-invite" class="danger">Revoke</button>
+                    </div>
+                </form>
+            </details>
+        }
+        </div>
+    }
+</section>

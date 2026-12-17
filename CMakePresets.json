@@ -1,0 +1,26 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {"name": "windows-x86", "generator": "Visual Studio 17 2022", "architecture": "Win32",
+     "binaryDir": "${sourceDir}/out/windows-x86"},
+    {"name": "windows-x64", "generator": "Visual Studio 17 2022", "architecture": "x64",
+     "binaryDir": "${sourceDir}/out/windows-x64"},
+    {"name": "linux-server", "generator": "Unix Makefiles", "binaryDir": "${sourceDir}/out/linux-server",
+     "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux"},
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "Release", "MULTIPLAYER_ONLINE": "ON"}}
+  ],
+  "buildPresets": [
+    {"name": "mod-debug", "configurePreset": "windows-x86", "configuration": "Debug"},
+    {"name": "mod-release", "configurePreset": "windows-x86", "configuration": "Release"},
+    {"name": "worker-debug", "configurePreset": "windows-x64", "configuration": "Debug"},
+    {"name": "worker-release", "configurePreset": "windows-x64", "configuration": "Release"},
+    {"name": "linux-server", "configurePreset": "linux-server"}
+  ],
+  "testPresets": [
+    {"name": "mod-debug", "configurePreset": "windows-x86", "configuration": "Debug", "output": {"outputOnFailure": true}},
+    {"name": "mod-release", "configurePreset": "windows-x86", "configuration": "Release", "output": {"outputOnFailure": true}},
+    {"name": "worker-debug", "configurePreset": "windows-x64", "configuration": "Debug", "output": {"outputOnFailure": true}},
+    {"name": "worker-release", "configurePreset": "windows-x64", "configuration": "Release", "output": {"outputOnFailure": true}},
+    {"name": "linux-server", "configurePreset": "linux-server", "output": {"outputOnFailure": true}}
+  ]
+}

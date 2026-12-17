@@ -1,0 +1,16 @@
+#pragma once
+
+#include <string_view>
+
+namespace multiplayer {
+
+inline constexpr unsigned online_api = @online_api@;
+inline constexpr unsigned online_protocol = @online_protocol@;
+inline constexpr std::string_view online_build = "@online_build@";
+inline constexpr std::string_view online_resources = "@online_resources@";
+inline constexpr std::string_view online_motion_catalog = "@online_motion_catalog@";
+inline constexpr std::string_view online_motion_clips = "@online_motion_clips@";
+inline constexpr std::string_view online_hunter_geometry = "@online_hunter_geometry@";
+inline constexpr std::string_view online_hunter_immunity = "@online_hunter_immunity@";
+
+}

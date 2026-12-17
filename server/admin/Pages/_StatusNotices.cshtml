@@ -1,0 +1,7 @@
+@model IndexModel
+<div class="status-notices" id="status-notices" data-live="@Model.LiveRevision("status-notices")">
+    @foreach (var problem in Model.Data.Problems)
+    {
+        <p class="notice error" role="alert">@problem</p>
+    }
+</div>

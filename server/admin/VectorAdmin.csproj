@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Authors>blackfigure0</Authors>
+    <Copyright>Copyright (c) 2026 blackfigure0</Copyright>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Include="../master/ModeCatalog.cs" Link="ModeCatalog.cs" />
+    <EmbeddedResource Include="../../modes.json" LogicalName="modes.json" />
+  </ItemGroup>
+</Project>

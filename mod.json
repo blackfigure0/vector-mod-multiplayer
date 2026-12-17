@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "vector.multiplayer",
+  "name": "Vector Multiplayer",
+  "author": "blackfigure0",
+  "license": "GPL-3.0-only",
+  "version": "0.4.1",
+  "sdk": ">=0.1.31 <0.2.0",
+  "abi": 1,
+  "entry": {
+    "windows-x86": "bin/mod.dll"
+  },
+  "resources": "resources",
+  "settings": {
+    "preferred-server": {
+      "type": "string",
+      "name": "Preferred online server",
+      "max_length": 64,
+      "default": ""
+    },
+    "hide-hunter-shock": {
+      "type": "bool",
+      "name": "Hide Hunter shock",
+      "default": false
+    },
+    "native-models": {
+      "type": "bool",
+      "name": "Draw native player models",
+      "default": true
+    },
+    "free-roam-opacity": {
+      "type": "string",
+      "name": "Free roam player opacity",
+      "max_length": 3,
+      "default": "50"
+    },
+    "one-life-opacity": {
+      "type": "string",
+      "name": "Survival player opacity",
+      "max_length": 3,
+      "default": "100"
+    },
+    "team-opacity": {
+      "type": "string",
+      "name": "Team player opacity",
+      "max_length": 3,
+      "default": "100"
+    },
+    "hunter-opacity": {
+      "type": "string",
+      "name": "Hunter player opacity",
+      "max_length": 3,
+      "default": "100"
+    },
+    "infection-opacity": {
+      "type": "string",
+      "name": "Infection player opacity",
+      "max_length": 3,
+      "default": "100"
+    },
+    "fade-nearby-players": {
+      "type": "bool",
+      "name": "Fade nearby players",
+      "default": true
+    },
+    "exclude-pursuers-from-nearby-fade": {
+      "type": "bool",
+      "name": "Exclude hunters and infected from nearby fade",
+      "default": true
+    }
+  }
+}

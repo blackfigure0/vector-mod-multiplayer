@@ -1,0 +1,34 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+    var status = node.Status;
+    var online = node.Online;
+    var incident = node.PolicyError;
+}
+<div id="node-status" data-live="@Model.LiveRevision("node-status")">
+    <div class="section-heading">
+        <div><p class="eyebrow">Game node</p><h2>@node.Id</h2></div>
+        <span class="badge @(online && !incident ? "good" : "caution")">
+            @(status is null ? "Unavailable" : !node.Fresh ? "Status stale" :
+                node.Stopped ? "Stopped" : incident ? "Policy error" : "Reporting")
+        </span>
+    </div>
+    @if (node.Problem is not null)
+    {
+        <p class="muted">@node.Problem</p>
+    }
+    @if (status is not null)
+    {
+        <dl class="metrics">
+            <div><dt>Players</dt><dd>@(online ? $"{status.Players} / {status.Capacity}" : "Unknown")</dd></div>
+            <div><dt>Mode</dt><dd>@(status.Mode == "one_life" ? "Survival" : status.Mode.Replace('_', ' '))</dd></div>
+            <div><dt>Admission observed</dt><dd>@(online ? status.Accepting ? "Open" : "Closed" : "Unknown")</dd></div>
+            <div><dt>Tick work p95 / p99</dt><dd>@status.TickP95Ms.ToString("0.0") / @status.TickP99Ms.ToString("0.0") ms</dd></div>
+            <div><dt>Tick delay p99</dt><dd>@status.LateP99Ms.ToString("0.0") ms</dd></div>
+            <div><dt>Max tick work</dt><dd>@status.MaxTickMs.ToString("0.0") ms</dd></div>
+            <div><dt>Last report</dt><dd>@DateTimeOffset.FromUnixTimeSeconds(status.Time).ToString("HH:mm:ss 'UTC'")</dd></div>
+        </dl>
+        <p class="muted">API @status.Api · Protocol @status.Protocol · Build <code>@status.Build[..12]</code>
+            · Resources <code>@status.Resources[..12]</code> · Instance <code>@status.Instance</code></p>
+    }
+</div>

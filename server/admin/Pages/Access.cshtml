@@ -1,0 +1,19 @@
+@page "/access"
+@model AccessModel
+@{
+    ViewData["Title"] = "Unlock";
+}
+<main class="wrap access">
+    <section class="surface">
+        <p class="eyebrow">Server administration</p>
+        <h1>Unlock panel</h1>
+        <form method="post" class="stack">
+            @if (Model.Rejected)
+            {
+                <p class="error" role="alert">The password was not accepted.</p>
+            }
+            <label>Password <input type="password" name="password" autocomplete="current-password" required maxlength="256" autofocus></label>
+            <button>Unlock</button>
+        </form>
+    </section>
+</main>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Authors>blackfigure0</Authors>
+    <Copyright>Copyright (c) 2026 blackfigure0</Copyright>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <Version>0.4.1</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OnlineContractFile Condition="'$(OnlineContractFile)' == ''">../../online-contract.json</OnlineContractFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="../../modes.json" LogicalName="modes.json" />
+    <EmbeddedResource Include="$(OnlineContractFile)" LogicalName="online-contract.json" />
+    <InternalsVisibleTo Include="VectorOnlineServiceTests" />
+  </ItemGroup>
+</Project>

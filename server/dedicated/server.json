@@ -1,0 +1,9 @@
+{
+  "admission": "open",
+  "listen": "0.0.0.0:27897",
+  "capacity": 50,
+  "status": "status.json",
+  "series_sites": "series_sites.json",
+  "hunter_geometry": "hunter_geometry.json",
+  "hunter_immunity": "hunter_immunity.json"
+}

@@ -1,0 +1,52 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+    var policy = node.Policy;
+    var incident = node.PolicyError;
+}
+<section class="surface" id="bans" data-live="@Model.LiveRevision("bans")">
+    <h2>Moderation</h2>
+    @if (Model.Data.GlobalBans is { } globalBans)
+    {
+        <h3>Global bans <span class="badge">@Model.ConfirmedCentralPolicies / @Model.Data.Nodes.Length nodes confirmed</span></h3>
+        <p class="muted">@(globalBans.Length == 0 ? "No saved global bans." : string.Join(", ", globalBans))</p>
+    }
+    @if (policy is not null)
+    {
+        <h3>Local bans · @node.Id</h3>
+        <p class="muted">@(policy.Bans.Length == 0 ? "No saved local bans." : string.Join(", ", policy.Bans))</p>
+        @if (!node.LiveDetails || incident)
+        {
+            <p class="muted">Local policy application is unconfirmed.</p>
+        }
+        else if (!Model.LocalBansConfirmed)
+        {
+            <p class="muted">Awaiting local policy confirmation.</p>
+        }
+        @if (policy.LegacyKicks.Length != 0)
+        {
+            <p>Persistent kick list: @string.Join(", ", policy.LegacyKicks)</p>
+        }
+    }
+    <form method="post" asp-page="/Index" asp-page-handler="Action" class="stack">
+        <input type="hidden" name="node" value="@node.Id"><input type="hidden" name="selected" value="@node.Id">
+        <input type="hidden" name="section" value="bans">
+        <label>Action
+            <select name="operation" required>
+                <option value="">Choose an action</option>
+                @if (Model.Data.GlobalBans is not null)
+                {
+                    <option value="global-ban">Ban across the service</option><option value="global-unban">Remove global ban</option>
+                }
+                @if (policy is not null)
+                {
+                    <option value="local-ban">Ban on @node.Id</option><option value="local-unban">Remove local ban</option>
+                    @if (policy.LegacyKicks.Length != 0) { <option value="clear-kick">Remove persistent kick entry</option> }
+                }
+            </select>
+        </label>
+        <label>Player ID <input name="player" required maxlength="64" pattern="[a-z0-9\-]+" placeholder="player-id"></label>
+        <label>Reason <input name="reason" required maxlength="160"></label>
+        <button>Save moderation action</button>
+    </form>
+</section>

@@ -1,0 +1,49 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+    var details = node.Details;
+    var policy = node.Policy;
+    var incident = node.PolicyError;
+    var disconnectPending = node.DisconnectPending;
+}
+<div id="connected-players" data-live="@Model.LiveRevision("connected-players")">
+    <h3>Connected players</h3>
+    @if (node.LiveDetails && details is { Roster.Length: > 0 })
+    {
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Player</th><th>Activity</th><th>Session action</th></tr></thead>
+                <tbody>
+                @foreach (var player in details.Roster.OrderBy(player => player.Id, StringComparer.Ordinal))
+                {
+                    <tr>
+                        <td><strong>@player.Name</strong><br><code>@player.Id</code></td>
+                        <td>@(player.Menu ? "Menu" : string.IsNullOrEmpty(player.Level) ? "Joining" : player.Level)</td>
+                        <td>
+                            <details>
+                                <summary>Player actions</summary>
+                                <form method="post" asp-page="/Index" asp-page-handler="Action" class="action-row">
+                                    <input type="hidden" name="node" value="@node.Id"><input type="hidden" name="selected" value="@node.Id">
+                                    <input type="hidden" name="revision" value="@policy?.Disconnect?.Id">
+                                    <input type="hidden" name="instance" value="@details.Instance">
+                                    <input type="hidden" name="session" value="@player.Session">
+                                    <input type="hidden" name="player" value="@player.Id">
+                                    <label>Reason <input name="reason" required maxlength="160"></label>
+                                    <button name="operation" value="disconnect" class="secondary"
+                                        disabled="@(policy is null || incident || disconnectPending)">Disconnect @player.Name</button>
+                                    <button name="operation" value="local-ban" class="danger"
+                                        disabled="@(policy is null || policy.Bans.Contains(player.Id))">Ban on @node.Id</button>
+                                </form>
+                                <p class="muted">Disconnect ends this session. A local ban blocks future connections until removed.</p>
+                                @if (disconnectPending) { <p class="muted">A disconnect is awaiting confirmation.</p> }
+                            </details>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (node.LiveDetails) { <p class="muted">No players connected.</p> }
+    else { <p class="muted">A current private node report is required to list and disconnect players.</p> }
+</div>

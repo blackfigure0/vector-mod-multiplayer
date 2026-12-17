@@ -1,0 +1,33 @@
+@model IndexModel
+@{
+    var node = Model.SelectedNode;
+    var details = node.Details;
+}
+<div id="current-match" data-live="@Model.LiveRevision("current-match")">
+    <h3>Current matches</h3>
+    @if (node.LiveDetails && details is not null)
+    {
+        @if (details.StartLevel is not null)
+        {
+            <p class="muted">Configured start: @details.StartLevel · Minimum players: @details.MinimumPlayers</p>
+        }
+        var matches = Model.CurrentMatches;
+        @foreach (var match in matches)
+        {
+            <p><strong>@(match.Mode == "one_life" ? "Survival" : match.Mode.Replace('_', ' ')) · @match.Phase</strong> · @match.Level</p>
+            <p class="muted">Match <code>@match.Id</code> · @match.Players.Count participants @match.Outcome @match.Error</p>
+            @if (match.Players.Count != 0)
+            {
+                <div class="table-wrap"><table><thead><tr><th>Participant</th><th>State</th><th>Stages passed</th></tr></thead>
+                <tbody>
+                @foreach (var participant in match.Players.Values)
+                {
+                    <tr><td>@participant.Nickname</td><td>@participant.State</td><td>@participant.Passed</td></tr>
+                }
+                </tbody></table></div>
+            }
+        }
+        @if (matches.Length == 0) { <p class="muted">No competitive match in the current snapshot.</p> }
+    }
+    else { <p class="muted">A current private node report is required for match details.</p> }
+</div>

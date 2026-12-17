@@ -1,0 +1,13 @@
+{
+  "project": "cpp-httplib",
+  "version": "0.69.0",
+  "source": "https://github.com/yhirose/cpp-httplib/tree/v0.69.0",
+  "files": {
+    "httplib.h": "b7c4784c3ea8e0c51c538b9a3befa94cbb986ab6663c45157c37f24068cc09a0",
+    "LICENSE": "d260e6eaf487837d051bb6dbb9bba4715e354470ba7d2db1e102aa8a75302041"
+  },
+  "upstream_files": {
+    "httplib.h": "f2505ecaf6e3148a4dea8be7e4edb5caf47ddfc02cc9edd7c75adca91476d05e",
+    "LICENSE": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+  }
+}

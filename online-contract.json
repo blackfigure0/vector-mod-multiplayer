@@ -1,0 +1,13 @@
+{
+  "api": 3,
+  "protocol": 34,
+  "capacity": 50,
+  "build": "1d8b5667bfdb8d8b06e78427152aec6a9a5d445f212dd055d5e8e061594edf95",
+  "resources": "92567fb51c88992851507ba0a50173d9c090cc09cab578bf772087ea83d040e7",
+  "files": {
+    "motion/catalog.json": "eed9e3f46bddf483c4c59ce352624ae78634a13294e51ca719d5d2a48ed6c7ab",
+    "motion/clips.bin": "f877c077f514b5d7980840efe322b6e80f66b2eb43757d45e0b8b439528a02da",
+    "worker/hunter_geometry.json": "83938e844964bb189c33f378eae3e5ecc44a2a3d3938260884cf22f8939aaa30",
+    "worker/hunter_immunity.json": "ad1bf7c5a14d3116591fd1b8415c4b58576cc895182b9ed709729c2507346d20"
+  }
+}
