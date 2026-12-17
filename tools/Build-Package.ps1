@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$Sdk,
     [string]$Assets,
+    [switch]$UseClientInventory,
     [string]$Legacy,
     [string]$QuicArchive,
     [Parameter(Mandatory)][string]$MasterUrl,
@@ -22,20 +23,31 @@ $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $sdkPath = (Resolve-Path -LiteralPath $Sdk).Path
 if ($MasterUrl -cnotmatch '^https://[a-zA-Z0-9.-]+(:[0-9]+)?/?$' -or
     -not [Uri]::IsWellFormedUriString($MasterUrl, 'Absolute')) { throw 'MasterUrl must be an HTTPS origin.' }
-if ($Legacy) {
-    if ($Assets) { throw 'Choose -Assets or -Legacy.' }
-    $Assets = Join-Path (Resolve-Path -LiteralPath $Legacy).Path 'src/phantom/assets'
+if ($UseClientInventory) {
+    if ($Assets -or $Legacy -or $TestServer) { throw 'Inventory builds cannot use assets or a test server.' }
+    $simulation = $true
+} else {
+    if ($Legacy) {
+        if ($Assets) { throw 'Choose -Assets or -Legacy.' }
+        $Assets = Join-Path (Resolve-Path -LiteralPath $Legacy).Path 'src/phantom/assets'
+    }
+    if (-not $Assets) {
+        $Assets = Join-Path $project 'resources/input'
+    }
+    if (-not (Test-Path -LiteralPath $Assets -PathType Container)) {
+        throw 'Provide the prepared motion and Hunter resources with -Assets. See docs/development.md.'
+    }
+    $assetPath = (Resolve-Path -LiteralPath $Assets).Path
+    $simulation = Test-Path -LiteralPath (Join-Path $assetPath 'simulation/manifest.json') -PathType Leaf
 }
-if (-not $Assets) {
-    $Assets = Join-Path $project 'resources/input'
-}
-if (-not (Test-Path -LiteralPath $Assets -PathType Container)) {
-    throw 'Provide the prepared motion and Hunter resources with -Assets. See docs/development.md.'
-}
-$assetPath = (Resolve-Path -LiteralPath $Assets).Path
-$simulation = Test-Path -LiteralPath (Join-Path $assetPath 'simulation/manifest.json') -PathType Leaf
 $contract = Get-PackageContract $project -Online -Simulation:$simulation -ProductVersion $ProductVersion
-$prepared = Get-PreparedPackageResources $assetPath $contract
+$prepared = $null
+$motion = $hunter = ''
+if (-not $UseClientInventory) {
+    $prepared = Get-PreparedPackageResources $assetPath $contract
+    $motion = Split-Path $prepared['motion/catalog.json']
+    $hunter = Split-Path $prepared['worker/hunter_geometry.json']
+}
 $version = (Get-Content -Raw -LiteralPath (Join-Path $project 'mod.json') | ConvertFrom-Json).version
 
 $workPath = if ($WorkDirectory) { $WorkDirectory } else { Join-Path $project 'out' }
@@ -56,8 +68,8 @@ try {
     Invoke-PackageTool $CMake @('-S', $project, '-B', $modBuild, '-G', 'Visual Studio 17 2022', '-A', 'Win32',
         '-DVECTOR_PERSONAL_DEBUG=OFF', '-DMULTIPLAYER_BUILD_SERVER=OFF', '-DMULTIPLAYER_BUILD_CLIENT=ON',
         "-DMULTIPLAYER_SIMULATION=$simulation", "-DMULTIPLAYER_MASTER_URL=$MasterUrl", "-Dvmod_DIR=$sdkPath/lib/cmake/vmod", "-DMULTIPLAYER_TEST_WORKER=$worker", "-DMULTIPLAYER_TEST_SERVER=$TestServer",
-        "-DMULTIPLAYER_TEST_MOTION=$(Split-Path $prepared['motion/catalog.json'])",
-        "-DMULTIPLAYER_TEST_HUNTER=$(Split-Path $prepared['worker/hunter_geometry.json'])")
+        "-DMULTIPLAYER_TEST_MOTION=$motion",
+        "-DMULTIPLAYER_TEST_HUNTER=$hunter")
     Invoke-PackageTool $CMake @('--build', $modBuild, '--config', $Configuration, '--parallel', '2')
     $testPorts = [Threading.Mutex]::new($false, 'Global\VectorMultiplayerPackageTests')
     $testPortsAcquired = $false

@@ -45,11 +45,21 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--windows-runtime", type=Path, required=True)
     parser.add_argument("--simulation", action="store_true")
-    parser.add_argument("--client-assets", type=Path)
+    client = parser.add_mutually_exclusive_group()
+    client.add_argument("--client-assets", type=Path)
+    client.add_argument("--client-inventory", action="store_true")
     args = parser.parse_args()
     stage(args.output, args.simulation, args.windows_runtime)
-    if args.client_assets:
-        from prepare_local_content import inventory
-        files = inventory(args.client_assets, False, args.simulation)
+    if args.client_assets or args.client_inventory:
+        from prepare_local_content import inventory, expected_files
+        if args.client_inventory:
+            if not args.simulation:
+                parser.error("--client-inventory requires --simulation")
+            # Reconstruct the manifest bytes produced by prepare_simulation_bundle.
+            text = (ROOT / "simulation/inventory.json").read_text(encoding="ascii")
+            manifest = (text.rstrip() + "\n").replace("\n", "\r\n").encode("ascii")
+            files = expected_files(False, True, manifest)
+        else:
+            files = inventory(args.client_assets, False, args.simulation)
         lines = [f"{digest}  mods/vector.multiplayer/resources/{name}" for name, digest in sorted(files.items())]
         (args.output / "expected.sha256").write_bytes(("\n".join(lines) + "\n").encode())

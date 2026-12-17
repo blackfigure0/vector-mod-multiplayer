@@ -3,6 +3,7 @@ function Add-LocalPreparation($Sources, [string]$Project, [string]$Work, [string
     $arguments = @('-B', "$Project/tools/stage_preparation.py", $directory, '--windows-runtime', "$Work/python-3.13.11.zip")
     if ($Simulation) { $arguments += '--simulation' }
     if ($Assets) { $arguments += @('--client-assets', $Assets) }
+    elseif ($Prefix -eq 'resources/prepare') { $arguments += '--client-inventory' }
     Invoke-PackageTool 'python' $arguments
     foreach ($file in Get-ChildItem -LiteralPath $directory -File -Recurse) {
         $relative = $file.FullName.Substring($directory.Length + 1).Replace('\', '/')
@@ -58,7 +59,7 @@ function Publish-MultiplayerPackage(
         throw 'The English fallback catalogue is missing.'
     }
     $sources['resources/worker/vector-multiplayer-worker.exe'] = $Worker
-    $assetRoot = Split-Path (Split-Path $Prepared['motion/catalog.json'])
+    $assetRoot = if ($Prepared) { Split-Path (Split-Path $Prepared['motion/catalog.json']) } else { '' }
     Add-LocalPreparation $sources $Project $Work 'resources/prepare' ([bool]$Contract.SimulationManifest) $assetRoot
     $sources['resources/licenses/nlohmann-json.LICENSE'] = Join-Path $Project 'third_party/json/LICENSE.MIT'
     $sources['resources/licenses/VectorMultiplayer.LICENSE'] = Join-Path $Project 'LICENSE'

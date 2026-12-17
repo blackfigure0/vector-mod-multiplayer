@@ -105,3 +105,12 @@ this repository, then run:
 
 This bundle includes the launcher and client mods. Build the dedicated server
 separately. The optional Windows installer is maintained in the vector-mod-distribution repository.
+
+## Client packaging without game data
+
+Use `tools/Build-Online.ps1 -Sdk <sdk> -MasterUrl <https-origin> -UseClientInventory` for CI.
+The build checks the simulation inventory against `simulation/package.json` and packages
+only checksums and preparation tools. Installation still requires a supported game copy.
+When updating the simulation pin, copy the generated manifest to `simulation/inventory.json`
+with LF line endings and no trailing newline. Use `-Assets` instead for local resource
+verification and worker integration tests with `-TestServer`.

@@ -89,7 +89,7 @@ def motion(game, levels, moves, output):
     (output / "clips.bin").write_bytes(clips)
 
 
-def inventory(root, server, simulation):
+def expected_files(server, simulation, manifest=None):
     contract = json.loads((ROOT / "online-contract.json").read_bytes())
     files = {"series_sites.json": "327d858e82ae3facddf6cace640c6f20b8b4d778dcc476bbabbf2ae9c7ba75a0"} if server else CLIENT.copy()
     for name, digest in contract["files"].items():
@@ -97,11 +97,17 @@ def inventory(root, server, simulation):
             files[Path(name).name if server else name] = digest
     if simulation:
         pin = json.loads((ROOT / "simulation/package.json").read_bytes())
-        manifest = root / "simulation/manifest.json"
-        check(manifest, pin["manifest"])
+        if manifest is None or hashlib.sha256(manifest).hexdigest() != pin["manifest"]:
+            raise ValueError("Simulation inventory differs from the package pin")
         files["simulation/manifest.json"] = pin["manifest"]
-        for name, digest in json.loads(manifest.read_bytes())["files"].items():
+        for name, digest in json.loads(manifest)["files"].items():
             files["simulation/" + name] = digest
+    return files
+
+
+def inventory(root, server, simulation):
+    manifest = (root / "simulation/manifest.json").read_bytes() if simulation else None
+    files = expected_files(server, simulation, manifest)
     for name, digest in files.items():
         check(root / name, digest)
     return files
