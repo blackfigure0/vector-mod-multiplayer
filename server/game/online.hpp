@@ -30,10 +30,15 @@ struct OnlineNode {
 
 std::optional<std::string> open_admission_player(const Json& hello);
 
+struct TicketIdentity {
+    std::string player;
+    std::string nickname;
+};
+
 class TicketVerifier final {
 public:
     explicit TicketVerifier(OnlineNode node) : node_(std::move(node)) {}
-    std::optional<std::string> consume(std::string_view ticket, uint64_t unix_time);
+    std::optional<TicketIdentity> consume(std::string_view ticket, uint64_t unix_time);
     [[nodiscard]] const OnlineNode& node() const noexcept { return node_; }
 
 private:

@@ -61,7 +61,7 @@ internal sealed class DiscordLogin(string origin, string clientId, string client
             {
                 context.HandleResponse();
                 var properties = context.Properties!.Items;
-                if (sessions.Complete(properties[Flow]!, properties["subject"]!) is not { } target)
+                if (sessions.Complete(properties[Flow]!, properties["subject"]!, properties["nickname"]) is not { } target)
                 {
                     await Rejected(context.HttpContext);
                     return;
@@ -97,6 +97,7 @@ internal sealed class DiscordLogin(string origin, string clientId, string client
             using var user = await reply.Content.ReadFromJsonAsync<JsonDocument>();
             context.Properties.Items["subject"] = user?.RootElement.GetProperty("id").GetString()
                 ?? throw new InvalidDataException("Missing Discord identity.");
+            context.Properties.Items["nickname"] = DiscordName.Read(user.RootElement);
         }
         finally
         {

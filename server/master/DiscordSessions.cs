@@ -20,12 +20,12 @@ internal sealed class DiscordSessions(TimeProvider clock, RememberedDevices? dev
         public string Callback { get; } = callback;
         public DateTimeOffset Expires { get; } = expires;
         public bool Claimed { get; set; }
-        public string? Player { get; set; }
+        public DiscordProfile? Profile { get; set; }
         public string? ReturnHash { get; set; }
     }
 
     private readonly Dictionary<string, Pending> pending = new();
-    private readonly Dictionary<string, (string Player, DateTimeOffset Expires, string? Device)> sessions = new();
+    private readonly Dictionary<string, (DiscordProfile Profile, DateTimeOffset Expires, string? Device)> sessions = new();
     private readonly Lock gate = new();
 
     private static string Secret() => Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
@@ -77,15 +77,15 @@ internal sealed class DiscordSessions(TimeProvider clock, RememberedDevices? dev
         }
     }
 
-    public string? Complete(string key, string discordId)
+    public string? Complete(string key, string discordId, string? nickname = null)
     {
         if (discordId.Length is < 1 or > 20 || discordId[0] == '0' || !discordId.All(char.IsAsciiDigit)
             || !ulong.TryParse(discordId, out _)) return null;
         lock (gate)
         {
-            if (!pending.TryGetValue(key, out var login) || !login.Claimed || login.Player != null
+            if (!pending.TryGetValue(key, out var login) || !login.Claimed || login.Profile != null
                 || login.Expires <= clock.GetUtcNow()) return null;
-            login.Player = "discord-" + Hash("vector:discord:" + discordId)[..48];
+            login.Profile = new("discord-" + Hash("vector:discord:" + discordId)[..48], nickname);
             var code = Secret();
             login.ReturnHash = Hash(code);
             return login.Callback + "?code=" + code;
@@ -102,13 +102,13 @@ internal sealed class DiscordSessions(TimeProvider clock, RememberedDevices? dev
     {
         if (!Matchmaker.ValidSignature(device)) return new("expired");
         var key = Hash(device!);
-        string player;
+        DiscordProfile player;
         lock (gate)
         {
             if (!pending.TryGetValue(key, out var login) || login.Expires <= clock.GetUtcNow()) return new("expired");
-            if (login.Player == null || !Matchmaker.ValidSignature(code) || login.ReturnHash != Hash(code!))
+            if (login.Profile == null || !Matchmaker.ValidSignature(code) || login.ReturnHash != Hash(code!))
                 return new("pending");
-            player = login.Player;
+            player = login.Profile;
             if (!remember)
             {
                 pending.Remove(key);
@@ -137,7 +137,7 @@ internal sealed class DiscordSessions(TimeProvider clock, RememberedDevices? dev
         return new("expired");
     }
 
-    private DiscordPoll Issue(string player, string? digest)
+    private DiscordPoll Issue(DiscordProfile player, string? digest)
     {
         var session = Secret();
         sessions.Add(Hash(session), (player, clock.GetUtcNow().AddHours(4), digest));
@@ -151,7 +151,7 @@ internal sealed class DiscordSessions(TimeProvider clock, RememberedDevices? dev
         lock (gate)
         {
             if (devices == null) return new("unavailable");
-            if (devices.Player(digest) is not { } player) return new("expired");
+            if (devices.Profile(digest) is not { } player) return new("expired");
             var now = clock.GetUtcNow();
             Expire(now);
             if (sessions.Count + pending.Count >= SessionLimit) return new("busy");
@@ -175,12 +175,14 @@ internal sealed class DiscordSessions(TimeProvider clock, RememberedDevices? dev
         }
     }
 
-    public string? Player(string? session)
+    public string? Player(string? session) => Profile(session)?.Player;
+
+    public DiscordProfile? Profile(string? session)
     {
         if (!Matchmaker.ValidSignature(session)) return null;
         lock (gate)
             return sessions.TryGetValue(Hash(session!), out var entry) && entry.Expires > clock.GetUtcNow()
-                ? entry.Player : null;
+                ? entry.Profile : null;
     }
 
     public void Cancel(string? device)

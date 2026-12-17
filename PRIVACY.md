@@ -6,15 +6,15 @@ This policy covers the Windows mod and the online services operated by blackfigu
 
 ## Discord sign-in
 
-The official master server uses Discord OAuth2 with the `identify` permission. Discord returns basic profile data. The master reads your Discord user ID, derives a stable player ID using SHA-256 and requests revocation of the Discord access token. The player ID is pseudonymous. Someone who knows your Discord ID can derive the same player ID.
+The official master server uses Discord OAuth2 with the `identify` permission. Discord returns basic profile data. The master reads your Discord user ID, display name and username. It derives a stable player ID using SHA-256 and requests revocation of the Discord access token. The player ID is pseudonymous. Someone who knows your Discord ID can derive the same player ID.
 
-We use this ID to recognize returning players, admit players to servers and enforce restrictions. Sign-in does not request your email address, server list or messages. [Discord's privacy policy](https://discord.com/privacy) applies to Discord's services.
+We use this ID to recognize returning players, admit players to servers and enforce restrictions. The master sends your display name to the game server as your public in-game nickname. If the display name is missing or unusable, we use your Discord username when available. Names may be shortened to fit the game. Sign-in does not request your email address, server list or messages. [Discord's privacy policy](https://discord.com/privacy) applies to Discord's services.
 
 ## Sessions and saved devices
 
 A pending sign-in expires after three minutes. A master session lasts up to four hours. A game admission ticket is valid for up to 60 seconds.
 
-For remembered sign-ins, Windows Credential Manager stores a device key. The master stores a hash of the key and your player ID. This record has no inactivity timeout. Closing the game keeps the device signed in.
+For remembered sign-ins, Windows Credential Manager stores a device key. The master stores a hash of the key, your player ID and your in-game nickname until the device is forgotten. Sign out and sign in again to refresh the nickname. This record has no inactivity timeout. Closing the game keeps the device signed in.
 
 Use **Sign out** while online to clear the local key and request revocation on the master. If the connection fails or you lose the device, contact us to revoke access. Signing out does not erase support or moderation records.
 

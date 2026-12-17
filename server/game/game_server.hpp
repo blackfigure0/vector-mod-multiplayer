@@ -17,7 +17,7 @@ public:
     GameServer(const GameServer&) = delete;
     GameServer& operator=(const GameServer&) = delete;
 
-    SessionAdmission join(Connection, std::string identity, unsigned appearance);
+    SessionAdmission join(Connection, std::string identity, unsigned appearance, std::string verified_name = {});
     bool receive(Connection, std::string_view, double now);
     void disconnected(Connection, double now);
     void tick(double now);

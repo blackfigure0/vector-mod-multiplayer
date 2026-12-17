@@ -38,7 +38,7 @@ internal static class DiscordChecks
             if (request.RequestUri.AbsolutePath == "/api/v10/users/@me")
             {
                 Check(request.Headers.Authorization?.Parameter == token, "Missing Discord authorization");
-                return new(HttpStatusCode.OK) { Content = JsonContent.Create(new { id = "123456789012345678" }) };
+                return new(HttpStatusCode.OK) { Content = JsonContent.Create(new { id = "123456789012345678", global_name = "  Runner.One  ", username = "runner" }) };
             }
             var form = QueryHelpers.ParseQuery(await request.Content!.ReadAsStringAsync(tokenSource));
             Check(form["client_secret"] == secret && form["client_id"] == "123456", "Client authentication failed");
@@ -61,6 +61,11 @@ internal static class DiscordChecks
 
     private static void CheckConfiguration(string directory)
     {
+        string? ReadName(string? display, string? username) =>
+            DiscordName.Read(JsonSerializer.SerializeToElement(new { global_name = display, username }));
+        Check(ReadName("  e\u0301cho  ", "user") == "\u00e9cho" && ReadName(null, "user") == "user"
+            && ReadName("bad\u202ename", "safe") == "safe" && ReadName("  ", null) == null
+            && ReadName(new string('a', 25), null) == new string('a', 24), "Discord nickname selection failed");
         var sessions = new DiscordSessions(TimeProvider.System);
         var values = new Dictionary<string, string>();
         DiscordLogin? Read() => DiscordLogin.FromEnvironment(sessions, key => values.GetValueOrDefault(key));
@@ -134,7 +139,7 @@ internal static class DiscordChecks
         });
         var token = new string('b', 64);
         const string player = "discord-123456";
-        store.Add(Hash(token), player);
+        store.Add(Hash(token), new DiscordProfile(player));
         var service = new DiscordSessions(clock, store);
         for (var i = 0; i < 3584; ++i) Check(service.Resume(token).Status == "authorized", "Early limit");
         for (var i = 0; i < 512; ++i) Check(service.Start(callback) != null, "Pending limit");
@@ -318,6 +323,7 @@ internal static class DiscordChecks
         var restarted = new DiscordSessions(clock, new RememberedDevices(path));
         Check(restarted.Player(session) == null, "Restart restored a transient bearer");
         var restored = restarted.Resume(token);
+        Check(restarted.Profile(restored.Session)?.Nickname == "Runner.One", "Restart lost the Discord name");
         Check(restarted.Player(restored.Session) == stable, "Restart lost the remembered device");
         restarted.Logout(restored.Session);
         clock.Now += TimeSpan.FromDays(90);
@@ -338,6 +344,7 @@ internal static class DiscordChecks
         Check((await http.PostAsJsonAsync("/v3/directory", body)).IsSuccessStatusCode, "Directory failed");
         var ticket = await (await http.PostAsJsonAsync("/v3/join", body)).Content.ReadFromJsonAsync<JoinReply>();
         Check(ticket?.Ticket.Split('.')[6] == stable, "Wrong ticket subject");
+        Check(ticket!.Ticket.Split('.')[10] == Convert.ToHexStringLower("Runner.One"u8), "Wrong signed name");
         await admission.Verify(ticket!);
         File.WriteAllText(Path.Combine(directory, "discord-policy.json"), JsonSerializer.Serialize(new { ban = new[] { stable } }));
         await Task.Delay(500);

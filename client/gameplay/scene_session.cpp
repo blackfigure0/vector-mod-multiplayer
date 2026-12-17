@@ -341,6 +341,8 @@ void SceneClient::receive(std::string_view data, double now, double arrival) {
         const auto id = integer(message.value("player", Json{}), UINT16_MAX);
         if (id && *id) {
             player_ = static_cast<PlayerId>(*id);
+            if (const auto name = nickname(text(message.value("nickname", Json{}))))
+                identify(*name, appearance_);
             connection_ = Connection::joined;
             if (!game_.set_trick_access(true)) {
                 fail_connection(Notice::update_failed, "Vector could not enable multiplayer trick access.");

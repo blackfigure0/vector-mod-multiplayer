@@ -19,6 +19,7 @@ struct ServerSession {
     std::shared_ptr<MatchGroup> match_group;
     bool post_match_notified{};
     std::uint32_t menu_population_revision{};
+    std::string verified_name;
 };
 
 enum class SessionAdmission { accepted, duplicate_identity, full, invalid, exhausted };

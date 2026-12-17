@@ -66,11 +66,12 @@ Room* GameServer::room(std::uint32_t activity) {
     return found == activities_.end() ? nullptr : &found->second->room;
 }
 
-SessionAdmission GameServer::join(Connection connection, std::string identity, unsigned appearance) {
+SessionAdmission GameServer::join(Connection connection, std::string identity, unsigned appearance, std::string verified_name) {
     const auto admitted = sessions_.admit(connection, std::move(identity), appearance);
     if (admitted != SessionAdmission::accepted) return admitted;
-    const auto* player = sessions_.find(connection);
-    if (!send(connection, control({{"type", "welcome"}, {"player", player->player}, {"instance", instance_},
+    auto* player = sessions_.find(connection);
+    player->verified_name = std::move(verified_name);
+    if (!send(connection, control({{"type", "welcome"}, {"nickname", player->verified_name}, {"player", player->player}, {"instance", instance_},
             {"identity", player->identity}, {"server_session", true}, {"activity_generation", player->generation}}), true)) {
         sessions_.disconnected(connection);
         return SessionAdmission::invalid;
@@ -156,7 +157,7 @@ bool GameServer::receive(Connection connection, std::string_view bytes, double n
         auto* active_room = room(player->activity);
         return !active_room || active_room->receive(connection, packet->payload, now);
     }
-    const auto message = read_control(bytes);
+    auto message = read_control(bytes);
     if (!message) return false;
     const auto generation = activity_generation(*message);
     if (!generation) return false;
@@ -173,7 +174,12 @@ bool GameServer::receive(Connection connection, std::string_view bytes, double n
     if (type.is_string() && lobby_request(type.get_ref<const std::string&>())) {
         return lobby_command(connection, *player, type.get_ref<const std::string&>(), *message, now);
     }
-    if (type == "state") return advertise(connection, *player, *message, now);
+    if (type == "state") {
+        auto state = message->find("state");
+        if (state == message->end() || !state->is_object()) return false;
+        if (!player->verified_name.empty()) (*state)["nickname"] = player->verified_name;
+        return advertise(connection, *player, *message, now);
+    }
     if (type == "time_ping") {
         const auto token = integer(message->value("token", Json{}), UINT32_MAX);
         if (!token) return false;

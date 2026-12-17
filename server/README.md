@@ -140,6 +140,14 @@ state and the authorization code exchange with S256 PKCE. The only scope is
 `identify`. The master reads the user ID from Discord, revokes the provider
 grant and derives a stable `discord-` project ID from the ID string. An
 unverified username, email or game nickname cannot establish identity.
+
+The master selects the Discord global display name, then the username. It
+normalizes the name to NFC and limits it to 24 code points and 72 UTF-8 bytes.
+A named ticket includes the hex-encoded UTF-8 nickname between the nonce and
+signature. The game server verifies the ticket and enforces the name on each
+state update. Deploy the game server before enabling named tickets on the
+master. Invitations and older saved logins without a name retain the client
+fallback. Sign out and sign in with Discord to refresh the saved name.
 Disable query-string, cookie, request-body and authorization-header logging
 at every intermediary. Never put credentials in command lines.
 
@@ -158,7 +166,10 @@ To enable remembered devices, set `VECTOR_DISCORD_DEVICES_FILE` to an absolute
 JSON file path in a private, persistent directory writable only by the master
 account. Use one writer and preserve the directory across deployments.
 The master stores up to 65,536 device digests and their opaque project player
-IDs. The device key is returned only on successful native redemption with
+IDs and selected nicknames. It reads legacy ID-only records and writes
+profile objects on the next change. Before rolling back to an older master,
+stop it and convert each profile object to its Player value, retaining the
+current device digests and removals. The device key is returned only on successful native redemption with
 `remember: true`. Windows Credential Manager retains it for that Windows user
 and master origin. There is no inactivity timeout for the device key.
 `POST /v3/discord/resume` exchanges it for a new temporary session without

@@ -196,7 +196,7 @@ internal sealed class Matchmaker : IDisposable
         .Select(value => new QueueNode(value.Node.Id, value.Node.Name, value.Status!.Instance, value.Status.Players,
             value.Status.Capacity, value.Status.Hunter, value.Status.Presence!, value.Status.Seat)).ToArray();
 
-    public JoinReply? Choose(string player, string selected, string? instance, string? assignment, long now, out JoinFailure failure)
+    public JoinReply? Choose(string player, string selected, string? instance, string? assignment, long now, out JoinFailure failure, string? nickname = null)
     {
         failure = JoinFailure.Banned;
         if (bans.Current().Contains(player)) return null;
@@ -214,6 +214,7 @@ internal sealed class Matchmaker : IDisposable
         var nonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
         var message = FormattableString.Invariant(
             $"v3.{node.Node.Id}.{node.Node.Room}.{Contract.Protocol}.{Contract.Build}.{Contract.Resources}.{player}.{now + TicketLifetime}.{status.Instance}.{nonce}");
+        if (nickname != null) message += "." + Convert.ToHexStringLower(Encoding.UTF8.GetBytes(nickname));
         return new(node.Node.Id, node.Node.Endpoint, node.Node.Region, message + "." + Sign(node.TicketKey, message));
     }
 

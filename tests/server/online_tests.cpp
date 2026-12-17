@@ -37,18 +37,20 @@ OnlineNode node() {
 }
 
 std::string ticket(const OnlineNode& room, unsigned ordinal, uint64_t expiration = unix_time + 55,
-                   unsigned nonce_ordinal = 0) {
+                   unsigned nonce_ordinal = 0, std::string encoded_name = {}) {
     std::stringstream nonce;
     nonce << std::hex << std::setw(32) << std::setfill('0') << (nonce_ordinal ? nonce_ordinal : ordinal);
     auto value = "v3." + room.node + "." + room.room + "." + std::to_string(protocol_version)
         + "." + std::string(online_build) + "." + std::string(online_resources) + ".tester-" + std::to_string(ordinal) + "." + std::to_string(expiration) + "." + room.instance + "." + nonce.str();
+    if (!encoded_name.empty()) value += "." + encoded_name;
     return value + "." + authenticate(room.key, value);
 }
 
 void tickets() {
     auto room = node();
     TicketVerifier verifier(room);
-    CHECK(verifier.consume(ticket(room, 1), unix_time) == "tester-1");
+    const auto legacy_identity = verifier.consume(ticket(room, 1), unix_time);
+    CHECK(legacy_identity && legacy_identity->player == "tester-1" && legacy_identity->nickname.empty());
     CHECK(!verifier.consume(ticket(room, 1), unix_time));
     auto legacy = ticket(room, 5);
     const auto current_protocol = "." + std::to_string(protocol_version) + ".";
@@ -57,7 +59,16 @@ void tickets() {
     legacy.resize(legacy.size() - 65);
     legacy += "." + authenticate(room.key, legacy);
     CHECK(!verifier.consume(legacy, unix_time));
-    CHECK(verifier.consume(ticket(room, 5), unix_time) == "tester-5");
+    const auto accepted = verifier.consume(ticket(room, 5), unix_time);
+    CHECK(accepted && accepted->player == "tester-5");
+    auto signed_name = ticket(room, 8, unix_time + 55, 8, "d098d0b32e31");
+    auto tampered = signed_name;
+    tampered.at(tampered.rfind('.') - 1) = '2';
+    CHECK(!verifier.consume(tampered, unix_time));
+    const auto named = verifier.consume(signed_name, unix_time);
+    CHECK(named && named->nickname == "\xd0\x98\xd0\xb3.1");
+    CHECK(!verifier.consume(signed_name, unix_time));
+    CHECK(!verifier.consume(ticket(room, 9, unix_time + 55, 9, "abc"), unix_time));
     CHECK(!verifier.consume(ticket(room, 2, unix_time - 1), unix_time));
     CHECK(!verifier.consume(ticket(room, 2, unix_time + 66), unix_time));
     auto changed = ticket(room, 3);
@@ -108,6 +119,24 @@ public:
     std::string close_reason;
     std::vector<std::pair<Connection, Json>> messages;
 };
+
+void admission_name_overrides_client_state() {
+    RoomTransport transport;
+    OnlineServer server(transport, node());
+    server.set_time(1., unix_time);
+    server.connected(1);
+    deliver(server, 1, control({{"type", "online_hello"}, {"a", 0},
+        {"ticket", ticket(node(), 1, unix_time + 55, 1, "52756e6e65722e31")}}));
+    CHECK(transport.messages.back().second.at("nickname") == "Runner.1");
+    PlayerState state;
+    state.menu = true;
+    for (const auto name : {"Player 123456", "Impostor"}) {
+        state.name = name;
+        ++state.epoch;
+        deliver(server, 1, control({{"type", "state"}, {"state", write_state(state)}}));
+        CHECK(server.gameplay().session(1)->state->name == "Runner.1");
+    }
+}
 
 void authenticated_menu_presence_is_independent_of_gameplay_membership() {
     RoomTransport transport;
@@ -1252,7 +1281,7 @@ int main(int argc, char** args) {
             return 1;
         }
     }
-    if (argc != 3) return run_tests({authenticated_menu_presence_is_independent_of_gameplay_membership,
+    if (argc != 3) return run_tests({admission_name_overrides_client_state, authenticated_menu_presence_is_independent_of_gameplay_membership,
                                     online_lobby_commands_are_scoped_to_authenticated_sessions,
                                     reservations_hold_real_slots_and_only_start_the_accepted_roster,
                                     expired_or_foreign_reservations_do_not_block_ordinary_admission,

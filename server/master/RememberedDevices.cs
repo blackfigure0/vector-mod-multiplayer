@@ -6,7 +6,7 @@ internal sealed class RememberedDevices
 {
     private const int Limit = 65536;
     private readonly string path;
-    private volatile Dictionary<string, string> players;
+    private volatile Dictionary<string, DiscordProfile> players;
     private readonly Action? beforeFlush;
     public bool Full => players.Count >= Limit;
 
@@ -18,11 +18,18 @@ internal sealed class RememberedDevices
         try
         {
             using var input = File.OpenRead(path);
-            players = JsonSerializer.Deserialize<Dictionary<string, string>>(input)
-                ?? throw new InvalidDataException("Missing device records.");
-            if (players.Count > Limit || players.Any(row => !Matchmaker.ValidSignature(row.Key) ||
-                !Matchmaker.ValidId(row.Value) || !row.Value.StartsWith("discord-", StringComparison.Ordinal)))
-                throw new InvalidDataException("Invalid device records.");
+            using var records = JsonDocument.Parse(input);
+            players = new();
+            foreach (var row in records.RootElement.EnumerateObject())
+            {
+                var profile = row.Value.ValueKind == JsonValueKind.String
+                    ? new DiscordProfile(row.Value.GetString()!)
+                    : row.Value.Deserialize<DiscordProfile>();
+                if (players.Count >= Limit || !Matchmaker.ValidSignature(row.Name) || profile == null ||
+                    !Matchmaker.ValidId(profile.Player) || !profile.Player.StartsWith("discord-", StringComparison.Ordinal) ||
+                    DiscordName.Normalize(profile.Nickname) != profile.Nickname || !players.TryAdd(row.Name, profile))
+                    throw new InvalidDataException("Invalid device record.");
+            }
         }
         catch (FileNotFoundException)
         {
@@ -31,12 +38,13 @@ internal sealed class RememberedDevices
         }
     }
 
-    public string? Player(string digest) => players.GetValueOrDefault(digest);
+    public DiscordProfile? Profile(string digest) => players.GetValueOrDefault(digest);
+    public string? Player(string digest) => Profile(digest)?.Player;
 
-    public void Add(string digest, string player)
+    public void Add(string digest, DiscordProfile player)
     {
         if (players.Count >= Limit) throw new IOException("Device storage is full.");
-        var next = new Dictionary<string, string>(players);
+        var next = new Dictionary<string, DiscordProfile>(players);
         next.Add(digest, player);
         Commit(next);
     }
@@ -44,12 +52,12 @@ internal sealed class RememberedDevices
     public void Remove(string digest)
     {
         if (!players.ContainsKey(digest)) return;
-        var next = new Dictionary<string, string>(players);
+        var next = new Dictionary<string, DiscordProfile>(players);
         next.Remove(digest);
         Commit(next);
     }
 
-    private void Commit(Dictionary<string, string> next)
+    private void Commit(Dictionary<string, DiscordProfile> next)
     {
         var temporary = path + ".tmp";
         using (var file = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))

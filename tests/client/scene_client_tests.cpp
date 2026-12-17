@@ -301,7 +301,8 @@ int population_worker(PipeReader& reader, HANDLE input, HANDLE output) {
             send({{"type", "one_life"}, {"activity_generation", generation}, {"state", std::move(state)}});
         };
         if (stage == 0) {
-            send({{"type", "welcome"}, {"player", 2}, {"server_session", true}, {"activity_generation", 0}});
+            send({{"type", "welcome"}, {"player", 2}, {"nickname", "Runner.1"},
+                  {"server_session", true}, {"activity_generation", 0}});
             counts(0, 50, 7);
             snapshot(0, 50, "one_life");
         } else {
@@ -343,6 +344,8 @@ void population_and_round_revisions_restart_with_each_activity(const std::filesy
             std::this_thread::sleep_for(2ms);
         }
         CHECK(session.client.status() == status);
+        const auto roster = session.client.roster();
+        CHECK(!roster.empty() && roster.front().starts_with("Runner.1 (You)"));
         CHECK(session.game.population && session.game.population->levels[0] == (stage == 0 ? 7 : stage == 1 ? 2 : 3));
         CHECK(session.game.population_clears == stage + 1);
         CHECK(session.client.room_mode() == (stage == 0 ? "one_life" : stage == 1 ? "team" : ""));

@@ -8,7 +8,7 @@ internal static class PlayerEndpoints
         {
             if (!Matchmaker.Compatible(request.Api, request.Protocol, request.Build, request.Resources))
                 return Results.Conflict(new { message = "Update Vector Multiplayer to connect." });
-            if (AdmissionFailure(http, request.Invite, out _) is { } denial) return denial;
+            if (AdmissionFailure(http, request.Invite, out _, out _) is { } denial) return denial;
             return Results.Json(new { nodes = matchmaker.Directory(UnixTime()) }, Matchmaker.JsonOptions);
         });
 
@@ -17,8 +17,8 @@ internal static class PlayerEndpoints
             if (!Matchmaker.Compatible(request.Api, request.Protocol, request.Build, request.Resources))
                 return Results.Conflict(new { message = "Update Vector Multiplayer to connect." });
             if (!Matchmaker.ValidId(request.Node)) return Results.BadRequest();
-            if (AdmissionFailure(http, request.Invite, out var player) is { } denial) return denial;
-            var reply = matchmaker.Choose(player, request.Node!, request.Instance, request.Assignment, UnixTime(), out var failure);
+            if (AdmissionFailure(http, request.Invite, out var player, out var nickname) is { } denial) return denial;
+            var reply = matchmaker.Choose(player, request.Node!, request.Instance, request.Assignment, UnixTime(), out var failure, nickname);
             if (reply is not null) return Results.Json(reply, Matchmaker.JsonOptions);
             var (status, code) = failure switch
             {
@@ -35,7 +35,7 @@ internal static class PlayerEndpoints
         {
             if (!Matchmaker.Compatible(request.Api, request.Protocol, request.Build, request.Resources))
                 return Results.Conflict(new { message = "Update Vector Multiplayer to connect." });
-            if (AdmissionFailure(http, request.Invite, out _) is { } denial) return denial;
+            if (AdmissionFailure(http, request.Invite, out _, out _) is { } denial) return denial;
             return Results.Json(matchmaker.Lobbies(request.Page, UnixTime()), Matchmaker.JsonOptions);
         });
 
@@ -43,7 +43,7 @@ internal static class PlayerEndpoints
         {
             if (!Matchmaker.Compatible(request.Api, request.Protocol, request.Build, request.Resources))
                 return Results.Conflict(new { message = "Update Vector Multiplayer to connect." });
-            if (AdmissionFailure(http, request.Invite, out var player) is { } denial) return denial;
+            if (AdmissionFailure(http, request.Invite, out var player, out _) is { } denial) return denial;
             var now = UnixTime();
             if (!matchmaker.MayResolveLobbyCode(player, now)) return Results.StatusCode(429);
             var lobby = matchmaker.ResolveLobbyCode(request.Code, now);
@@ -55,17 +55,20 @@ internal static class PlayerEndpoints
         {
             if (!Matchmaker.Compatible(request.Api, request.Protocol, request.Build, request.Resources))
                 return Results.Conflict(new { message = "Update Vector Multiplayer to connect." });
-            if (AdmissionFailure(http, request.Invite, out var player) is { } denial) return denial;
+            if (AdmissionFailure(http, request.Invite, out var player, out _) is { } denial) return denial;
             return Results.Json(matchmaker.Queue(player, request, UnixTime()), Matchmaker.JsonOptions);
         });
 
         static long UnixTime() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
-        IResult? AdmissionFailure(HttpRequest http, string? invite, out string player)
+        IResult? AdmissionFailure(HttpRequest http, string? invite, out string player, out string? nickname)
         {
+            nickname = null;
             if (http.Headers.ContainsKey("Authorization") || sessions != null)
             {
-                player = sessions?.Player(DiscordLogin.Bearer(http)) ?? "";
+                var profile = sessions?.Profile(DiscordLogin.Bearer(http));
+                player = profile?.Player ?? "";
+                nickname = profile?.Nickname;
                 if (player.Length == 0 || invite != null)
                     return Results.Json(new { code = "session_expired" }, statusCode: 401);
                 return matchmaker.IsBanned(player) ? Results.Json(new { code = "online_banned" }, statusCode: 403) : null;

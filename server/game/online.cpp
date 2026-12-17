@@ -80,7 +80,7 @@ std::optional<std::string> open_admission_player(const Json& hello) {
     return "local-" + player.get<std::string>();
 }
 
-std::optional<std::string> TicketVerifier::consume(std::string_view ticket, uint64_t unix_time) {
+std::optional<TicketIdentity> TicketVerifier::consume(std::string_view ticket, uint64_t unix_time) {
     if (ticket.size() > max_ticket_length) return {};
     std::array<std::string_view, 11> fields;
     auto rest = ticket;
@@ -91,7 +91,9 @@ std::optional<std::string> TicketVerifier::consume(std::string_view ticket, uint
         rest.remove_prefix(split + 1);
     }
     fields.back() = rest;
-    const auto& [version, node, room, protocol, build, resources, player, expires, instance, nonce, signature] = fields;
+    const auto& [version, node, room, protocol, build, resources, player, expires, instance, nonce, tail] = fields;
+    const auto separator = tail.find('.');
+    const auto signature = separator == tail.npos ? tail : tail.substr(separator + 1);
     uint64_t expiry{};
     const auto end = expires.data() + expires.size();
     if (version != "v3" || node != node_.node || room != node_.room || protocol != std::to_string(protocol_version)
@@ -105,9 +107,19 @@ std::optional<std::string> TicketVerifier::consume(std::string_view ticket, uint
     if (!fixed_equal(signature, authenticate(node_.key, ticket.substr(0, ticket.size() - signature.size() - 1)))) {
         return {};
     }
+    TicketIdentity identity{std::string(player), {}};
+    if (separator != tail.npos) {
+        const auto encoded = tail.substr(0, separator);
+        if (encoded.empty() || encoded.size() > 144 || encoded.size() % 2 != 0
+            || !hexadecimal(encoded, encoded.size())) return {};
+        std::string decoded;
+        for (size_t i = 0; i < encoded.size(); i += 2)
+            decoded.push_back(static_cast<char>(hex.find(encoded[i]) * 16 + hex.find(encoded[i + 1])));
+        identity.nickname = nickname(decoded).value_or("");
+    }
     std::erase_if(used_, [&](const auto& entry) { return entry.second <= unix_time; });
     if (used_.size() >= replay_cache_limit || !used_.emplace(std::string(nonce), expiry).second) return {};
-    return std::string(player);
+    return identity;
 }
 
 OnlineServer::OnlineServer(Transport& transport, OnlineNode node)
@@ -162,10 +174,14 @@ OnlineServer::Admission OnlineServer::authorize(Connection connection, Peer& pee
     const auto outfit = integer(request->value("a", Json{}), 255);
     if (!outfit || !valid_appearance(*outfit)) return Admission::rejected;
     std::optional<std::string> player;
+    std::string verified_name;
     if (tickets_.node().admission == NodeAdmission::open) {
         player = open_admission_player(*request);
     } else if (ticket != request->end() && ticket->is_string()) {
-        player = tickets_.consume(ticket->get_ref<const std::string&>(), unix_time_);
+        auto identity = tickets_.consume(ticket->get_ref<const std::string&>(), unix_time_);
+        if (!identity) return Admission::rejected;
+        player = std::move(identity->player);
+        verified_name = std::move(identity->nickname);
     }
     if (!player) return Admission::rejected;
     if (banned_.contains(*player)) return Admission::banned;
@@ -173,7 +189,7 @@ OnlineServer::Admission OnlineServer::authorize(Connection connection, Peer& pee
         return Admission::duplicate_identity;
     if (gameplay_.player_count() + held_for_others(*player) >= tickets_.node().capacity) return Admission::full;
     if (!transport_.admit(connection)) return Admission::full;
-    const auto admission = gameplay_.join(connection, *player, *outfit);
+    const auto admission = gameplay_.join(connection, *player, *outfit, std::move(verified_name));
     if (admission == SessionAdmission::duplicate_identity) return Admission::duplicate_identity;
     if (admission != SessionAdmission::accepted) return Admission::rejected;
     peer.player = std::move(*player);
